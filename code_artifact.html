@@ -1,0 +1,3853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小脑瓜生存手账 · 格拉斯哥安全屋限定版 🐻✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== 1. 默认主题：🐻 奶油小熊（原本最经典的暖奶黄手账） ==================== */
+    :root, [data-theme="bear"] {
+      --bg-page: #FFFDF7;
+      --ink-main: #4A3525;
+      --ink-muted: #7C5C43;
+      --ink-accent: #D9534F;
+      --border-main: #5C4033;
+      --shadow-main: #5C4033;
+      --card-header: #FFF3D1;
+      --card-m1: #FFFFFF;
+      --card-m2: #EAF6FF;
+      --card-m3: #FFF0F3;
+      --card-m4a: #F4EEFF;
+      --card-m4b: #F2FBF5;
+      --card-footer: #FFF9E6;
+      --panel-soft: #FFF8EB;
+      --panel-timer: #F8F3FF;
+      --panel-garden: #F3FBF6;
+      --btn-primary: #FFE082;
+      --btn-secondary: #D4F1F4;
+      --btn-pink: #FFD6E0;
+      --btn-mint: #D4F5E9;
+      --btn-lilac: #E5D9F2;
+      --slot-bg: #FFFFFF;
+      --slot-border: #A8CBB7;
+      --slot-planted: #FFFDF5;
+      --line-rule: #E8DFD1;
+      --pill-bg: rgba(255, 255, 255, 0.92);
+      --pill-text: #4A3525;
+      --glow-shadow: 0 8px 20px -4px rgba(180, 140, 90, 0.14);
+      --chart-c1: #E64980;
+      --chart-c2: #228BE6;
+      --chart-c3: #12B886;
+      --body-bg-image:
+        radial-gradient(#FFE5A3 1.8px, transparent 1.8px),
+        radial-gradient(#FFC8DD 1.8px, #FFFDF7 1.8px);
+      --body-bg-size: 32px 32px;
+      --body-bg-pos: 0 0, 16px 16px;
+    }
+
+    /* ==================== 2. 主题二：🐱 奶油猫猫（海盐冰奶蓝 + 云朵白清爽萌感） ==================== */
+    [data-theme="cat"] {
+      --bg-page: #F2F8FD;
+      --ink-main: #2A4359;
+      --ink-muted: #58758F;
+      --ink-accent: #3B82C4;
+      --border-main: #3C5E7A;
+      --shadow-main: #3C5E7A;
+      --card-header: linear-gradient(135deg, #DFF0FC 0%, #EEF7FF 55%, #FFF8E6 100%);
+      --card-m1: #FAFDFF;
+      --card-m2: #E6F3FC;
+      --card-m3: #EEF6FD;
+      --card-m4a: #E8F4FC;
+      --card-m4b: #F2F9FE;
+      --card-footer: #E5F2FC;
+      --panel-soft: #F0F8FF;
+      --panel-timer: #E6F2FC;
+      --panel-garden: #EDF8F7;
+      --btn-primary: #BCE0FD;
+      --btn-secondary: #D6ECFF;
+      --btn-pink: #CBE6FF;
+      --btn-mint: #CDEEEB;
+      --btn-lilac: #DCE8FF;
+      --slot-bg: #F6FBFF;
+      --slot-border: #8BB8DB;
+      --slot-planted: #FFFFFF;
+      --line-rule: #D6E7F5;
+      --pill-bg: rgba(255, 255, 255, 0.94);
+      --pill-text: #2A4359;
+      --glow-shadow: 0 8px 20px -4px rgba(86, 152, 212, 0.16);
+      --chart-c1: #E66898;
+      --chart-c2: #2B7DE9;
+      --chart-c3: #149E8E;
+      --body-bg-image:
+        radial-gradient(circle at 16% 14%, rgba(186, 224, 255, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 84% 82%, rgba(204, 236, 255, 0.45) 0%, transparent 44%),
+        radial-gradient(#B5DAF7 1.6px, transparent 1.6px),
+        radial-gradient(#FFE5A3 1.4px, #F2F8FD 1.4px);
+      --body-bg-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+      --body-bg-pos: 0 0, 0 0, 0 0, 15px 15px;
+    }
+
+    /* ==================== 3. 主题三：🌌 梦幻星系（半透明水彩星河晕染 · 璀璨星芒） ==================== */
+    [data-theme="galaxy"] {
+      --bg-page: #181B3A;
+      --ink-main: #23224A;
+      --ink-muted: #514F82;
+      --ink-accent: #7B4AE2;
+      --border-main: #6B62C4;
+      --shadow-main: #3B347D;
+      --card-header: linear-gradient(135deg, rgba(242, 238, 255, 0.78) 0%, rgba(220, 236, 255, 0.76) 50%, rgba(248, 228, 255, 0.78) 100%);
+      --card-m1: linear-gradient(145deg, rgba(247, 245, 255, 0.80) 0%, rgba(232, 240, 255, 0.75) 100%);
+      --card-m2: linear-gradient(145deg, rgba(230, 238, 255, 0.78) 0%, rgba(244, 232, 255, 0.76) 100%);
+      --card-m3: linear-gradient(145deg, rgba(248, 235, 255, 0.78) 0%, rgba(228, 242, 255, 0.76) 100%);
+      --card-m4a: linear-gradient(145deg, rgba(236, 234, 255, 0.78) 0%, rgba(226, 242, 255, 0.76) 100%);
+      --card-m4b: linear-gradient(145deg, rgba(232, 242, 255, 0.78) 0%, rgba(246, 234, 255, 0.76) 100%);
+      --card-footer: linear-gradient(135deg, rgba(240, 235, 255, 0.80) 0%, rgba(225, 240, 255, 0.78) 100%);
+      --panel-soft: rgba(243, 238, 255, 0.76);
+      --panel-timer: rgba(236, 230, 255, 0.76);
+      --panel-garden: rgba(230, 240, 255, 0.76);
+      --btn-primary: linear-gradient(135deg, rgba(226, 209, 255, 0.92) 0%, rgba(196, 226, 255, 0.92) 100%);
+      --btn-secondary: linear-gradient(135deg, rgba(208, 232, 255, 0.92) 0%, rgba(240, 214, 255, 0.92) 100%);
+      --btn-pink: rgba(242, 210, 255, 0.9);
+      --btn-mint: rgba(206, 232, 255, 0.9);
+      --btn-lilac: rgba(222, 209, 255, 0.9);
+      --slot-bg: rgba(244, 240, 255, 0.68);
+      --slot-border: #998CE0;
+      --slot-planted: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 224, 255, 0.88) 100%);
+      --line-rule: rgba(198, 190, 242, 0.6);
+      --pill-bg: rgba(255, 255, 255, 0.86);
+      --pill-text: #23224A;
+      --glow-shadow: 0 12px 32px -4px rgba(154, 130, 255, 0.45), 0 0 18px rgba(125, 206, 255, 0.35);
+      --chart-c1: #D63384;
+      --chart-c2: #4C51BF;
+      --chart-c3: #0088CC;
+      --body-bg-image:
+        radial-gradient(ellipse 65% 48% at 14% 16%, rgba(164, 124, 255, 0.52) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 52% at 86% 18%, rgba(92, 184, 255, 0.48) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 48% 52%, rgba(212, 148, 255, 0.36) 0%, transparent 68%),
+        radial-gradient(ellipse 62% 50% at 22% 86%, rgba(108, 152, 255, 0.48) 0%, transparent 65%),
+        radial-gradient(ellipse 58% 46% at 84% 84%, rgba(188, 138, 255, 0.44) 0%, transparent 65%),
+        radial-gradient(#FFFFFF 1.5px, transparent 1.5px),
+        radial-gradient(#D8C4FF 1.8px, transparent 1.8px),
+        radial-gradient(#A5E8FF 1.1px, #181B3A 1.1px);
+      --body-bg-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 66px 66px, 28px 28px;
+      --body-bg-pos: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 22px 31px, 11px 19px;
+    }
+
+    /* ==================== 4. 主题四：🧜‍♀️ 梦幻人鱼姬（半透明水彩珠光 · 蓝绿人鱼秘海晕染） ==================== */
+    [data-theme="mermaid"] {
+      --bg-page: #E3F7F5;
+      --ink-main: #18434A;
+      --ink-muted: #3F737A;
+      --ink-accent: #0D9488;
+      --border-main: #2A7A82;
+      --shadow-main: #2A7A82;
+      --card-header: linear-gradient(135deg, rgba(204, 246, 240, 0.74) 0%, rgba(214, 242, 252, 0.72) 50%, rgba(196, 244, 230, 0.74) 100%);
+      --card-m1: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(214, 247, 242, 0.72) 100%);
+      --card-m2: linear-gradient(145deg, rgba(212, 244, 252, 0.74) 0%, rgba(208, 247, 234, 0.72) 100%);
+      --card-m3: linear-gradient(145deg, rgba(208, 247, 236, 0.74) 0%, rgba(216, 244, 252, 0.72) 100%);
+      --card-m4a: linear-gradient(145deg, rgba(214, 244, 252, 0.74) 0%, rgba(206, 246, 236, 0.72) 100%);
+      --card-m4b: linear-gradient(145deg, rgba(206, 246, 236, 0.74) 0%, rgba(216, 245, 252, 0.72) 100%);
+      --card-footer: linear-gradient(135deg, rgba(208, 247, 238, 0.76) 0%, rgba(214, 244, 252, 0.74) 100%);
+      --panel-soft: rgba(216, 247, 242, 0.72);
+      --panel-timer: rgba(212, 244, 252, 0.72);
+      --panel-garden: rgba(208, 247, 234, 0.72);
+      --btn-primary: linear-gradient(135deg, rgba(178, 240, 230, 0.9) 0%, rgba(186, 232, 250, 0.9) 100%);
+      --btn-secondary: linear-gradient(135deg, rgba(186, 234, 250, 0.9) 0%, rgba(190, 244, 224, 0.9) 100%);
+      --btn-pink: rgba(182, 242, 232, 0.88);
+      --btn-mint: rgba(184, 244, 222, 0.88);
+      --btn-lilac: rgba(188, 234, 250, 0.88);
+      --slot-bg: rgba(235, 251, 249, 0.66);
+      --slot-border: #5BA8B0;
+      --slot-planted: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(204, 247, 238, 0.84) 55%, rgba(210, 242, 252, 0.84) 100%);
+      --line-rule: rgba(184, 232, 236, 0.65);
+      --pill-bg: rgba(255, 255, 255, 0.86);
+      --pill-text: #18434A;
+      --glow-shadow: 0 12px 28px -4px rgba(45, 185, 175, 0.28), 0 0 16px rgba(96, 206, 235, 0.34);
+      --chart-c1: #0D9488;
+      --chart-c2: #0284C7;
+      --chart-c3: #059669;
+      --body-bg-image:
+        radial-gradient(ellipse 64% 48% at 12% 14%, rgba(94, 234, 212, 0.56) 0%, transparent 64%),
+        radial-gradient(ellipse 62% 50% at 88% 15%, rgba(103, 216, 242, 0.58) 0%, transparent 64%),
+        radial-gradient(ellipse 68% 54% at 50% 48%, rgba(134, 239, 212, 0.46) 0%, transparent 66%),
+        radial-gradient(ellipse 60% 48% at 18% 84%, rgba(96, 218, 240, 0.54) 0%, transparent 64%),
+        radial-gradient(ellipse 64% 50% at 84% 86%, rgba(110, 231, 183, 0.52) 0%, transparent 64%),
+        radial-gradient(#FFFFFF 1.6px, transparent 1.6px),
+        radial-gradient(#7DD3FC 1.3px, #E3F7F5 1.3px);
+      --body-bg-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 28px 28px;
+      --body-bg-pos: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 14px 14px;
+    }
+
+    /* ==================== 5. 主题五：🌿 绿光森林（半透明水彩秘境 · 晨雾苔藓与萤火暖金） ==================== */
+    [data-theme="forest"] {
+      --bg-page: #EAF6ED;
+      --ink-main: #224234;
+      --ink-muted: #4C705E;
+      --ink-accent: #2B8A5E;
+      --border-main: #33664E;
+      --shadow-main: #33664E;
+      --card-header: linear-gradient(135deg, rgba(214, 242, 224, 0.74) 0%, rgba(244, 248, 214, 0.72) 55%, rgba(220, 245, 232, 0.74) 100%);
+      --card-m1: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(230, 246, 235, 0.72) 100%);
+      --card-m2: linear-gradient(145deg, rgba(220, 244, 230, 0.74) 0%, rgba(242, 248, 220, 0.72) 100%);
+      --card-m3: linear-gradient(145deg, rgba(244, 249, 222, 0.74) 0%, rgba(222, 244, 230, 0.72) 100%);
+      --card-m4a: linear-gradient(145deg, rgba(224, 245, 232, 0.74) 0%, rgba(244, 249, 224, 0.72) 100%);
+      --card-m4b: linear-gradient(145deg, rgba(242, 248, 222, 0.74) 0%, rgba(222, 245, 232, 0.72) 100%);
+      --card-footer: linear-gradient(135deg, rgba(220, 244, 230, 0.76) 0%, rgba(244, 249, 220, 0.74) 100%);
+      --panel-soft: rgba(236, 248, 239, 0.72);
+      --panel-timer: rgba(244, 248, 222, 0.72);
+      --panel-garden: rgba(222, 245, 230, 0.72);
+      --btn-primary: linear-gradient(135deg, rgba(246, 242, 178, 0.9) 0%, rgba(198, 238, 214, 0.9) 100%);
+      --btn-secondary: linear-gradient(135deg, rgba(194, 238, 216, 0.9) 0%, rgba(226, 245, 212, 0.9) 100%);
+      --btn-pink: rgba(244, 240, 180, 0.88);
+      --btn-mint: rgba(194, 236, 212, 0.88);
+      --btn-lilac: rgba(216, 242, 222, 0.88);
+      --slot-bg: rgba(243, 251, 245, 0.66);
+      --slot-border: #76AD8E;
+      --slot-planted: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 249, 220, 0.84) 55%, rgba(220, 245, 230, 0.84) 100%);
+      --line-rule: rgba(198, 228, 208, 0.65);
+      --pill-bg: rgba(255, 255, 255, 0.86);
+      --pill-text: #224234;
+      --glow-shadow: 0 10px 26px -4px rgba(72, 168, 114, 0.26), 0 0 16px rgba(235, 232, 142, 0.36);
+      --chart-c1: #D97706;
+      --chart-c2: #2B8A5E;
+      --chart-c3: #0CA678;
+      --body-bg-image:
+        radial-gradient(ellipse 65% 48% at 14% 14%, rgba(142, 224, 174, 0.56) 0%, transparent 64%),
+        radial-gradient(ellipse 60% 48% at 86% 16%, rgba(242, 238, 146, 0.54) 0%, transparent 64%),
+        radial-gradient(ellipse 68% 52% at 50% 50%, rgba(168, 232, 196, 0.42) 0%, transparent 66%),
+        radial-gradient(ellipse 62% 50% at 22% 84%, rgba(132, 214, 172, 0.52) 0%, transparent 64%),
+        radial-gradient(ellipse 60% 48% at 84% 86%, rgba(226, 238, 158, 0.48) 0%, transparent 64%),
+        radial-gradient(#FFF59D 1.6px, transparent 1.6px),
+        radial-gradient(#9AD4B2 1.3px, #EAF6ED 1.3px);
+      --body-bg-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 30px 30px;
+      --body-bg-pos: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 15px 15px;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      background-image: var(--body-bg-image);
+      background-size: var(--body-bg-size);
+      background-position: var(--body-bg-pos);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+
+    .font-cute {
+      font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', cursive, sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .journal-card {
+      border: 2.5px solid var(--border-main);
+      border-radius: 28px;
+      box-shadow: 5px 5px 0px var(--shadow-main), var(--glow-shadow);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.3s ease, border-color 0.3s ease;
+      position: relative;
+    }
+
+    [data-theme="galaxy"] .journal-card,
+    [data-theme="mermaid"] .journal-card,
+    [data-theme="forest"] .journal-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .journal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 7px 7px 0px var(--shadow-main), var(--glow-shadow);
+    }
+
+    .theme-header-card { background: var(--card-header); }
+    .theme-m1-card { background: var(--card-m1); }
+    .theme-m2-card { background: var(--card-m2); }
+    .theme-m3-card { background: var(--card-m3); }
+    .theme-m4a-card { background: var(--card-m4a); }
+    .theme-m4b-card { background: var(--card-m4b); }
+    .theme-footer-card { background: var(--card-footer); }
+    .theme-panel-soft { background: var(--panel-soft); border-color: var(--border-main); }
+    .theme-panel-timer { background: var(--panel-timer); border-color: var(--border-main); }
+    .theme-panel-garden { background: var(--panel-garden); border-color: var(--border-main); }
+
+    .kawaii-btn {
+      border: 2px solid var(--border-main);
+      border-radius: 18px;
+      box-shadow: 3px 3px 0px var(--shadow-main);
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .kawaii-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--shadow-main);
+      filter: brightness(1.02);
+    }
+
+    .kawaii-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--shadow-main);
+    }
+
+    .theme-btn-primary { background: var(--btn-primary); }
+    .theme-btn-secondary { background: var(--btn-secondary); }
+    .theme-btn-pink { background: var(--btn-pink); }
+    .theme-btn-mint { background: var(--btn-mint); }
+    .theme-btn-lilac { background: var(--btn-lilac); }
+
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 120px;
+      height: 24px;
+      background-color: rgba(255, 183, 197, 0.72);
+      border-left: 1.5px dashed rgba(92, 64, 51, 0.35);
+      border-right: 1.5px dashed rgba(92, 64, 51, 0.35);
+      border-radius: 4px;
+      z-index: 10;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+    .washi-mint { background-color: rgba(168, 230, 207, 0.78); transform: translateX(-50%) rotate(1.8deg); }
+    .washi-yellow { background-color: rgba(255, 224, 130, 0.78); transform: translateX(-50%) rotate(-1deg); }
+    .washi-lavender { background-color: rgba(212, 193, 236, 0.78); transform: translateX(-50%) rotate(1.2deg); }
+
+    [data-theme="galaxy"] .washi-tape {
+      background: linear-gradient(90deg, rgba(188, 152, 255, 0.85), rgba(142, 210, 255, 0.85), rgba(244, 178, 255, 0.85));
+    }
+    [data-theme="mermaid"] .washi-tape {
+      background: linear-gradient(90deg, rgba(134, 239, 224, 0.85), rgba(147, 222, 250, 0.85), rgba(167, 243, 208, 0.85));
+    }
+    [data-theme="forest"] .washi-tape {
+      background: linear-gradient(90deg, rgba(164, 230, 190, 0.85), rgba(242, 238, 162, 0.85), rgba(176, 232, 198, 0.85));
+    }
+
+    .bling-sparkle {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+    }
+    [data-theme="galaxy"] .bling-sparkle,
+    [data-theme="mermaid"] .bling-sparkle,
+    [data-theme="forest"] .bling-sparkle {
+      display: inline-block;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+    .float-slow { animation: floatSlow 3.2s ease-in-out infinite; }
+
+    @keyframes twinkleBling {
+      0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.3) rotate(20deg); }
+    }
+    .twinkle-bling { animation: twinkleBling 2.4s ease-in-out infinite; }
+    .twinkle-delay { animation-delay: 1.1s; }
+
+    @keyframes gachaShake {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-12deg) scale(1.06); }
+      40% { transform: rotate(12deg) scale(1.06); }
+      60% { transform: rotate(-9deg) scale(1.04); }
+      80% { transform: rotate(9deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .gacha-shake { animation: gachaShake 0.45s ease-in-out; }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-anim { animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes flowerBloom {
+      0% { transform: scale(0.15) rotate(-25deg); opacity: 0; }
+      65% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .flower-bloom { animation: flowerBloom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes cupTiltPour {
+      0% { transform: rotate(0deg) translateY(0); }
+      35% { transform: rotate(48deg) translate(8px, 6px); }
+      75% { transform: rotate(52deg) translate(10px, 8px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+    .cup-pouring { animation: cupTiltPour 1.15s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    @keyframes waterStreamFlow {
+      0% { height: 0px; opacity: 0.95; }
+      30% { height: 34px; opacity: 1; }
+      75% { height: 34px; opacity: 0.9; }
+      100% { height: 0px; opacity: 0; }
+    }
+    .water-stream-active { animation: waterStreamFlow 1.05s ease-in-out forwards; }
+
+    @keyframes rainDropFall {
+      0% { transform: translateY(-16px) scaleY(0.8); opacity: 0; }
+      20% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(230px) scaleY(1.15); opacity: 0; }
+    }
+    .raindrop-item {
+      position: absolute;
+      top: 0;
+      width: 3px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(125, 211, 252, 0.2), #38BDF8);
+      pointer-events: none;
+      animation: rainDropFall 0.9s linear forwards;
+    }
+
+    @keyframes flowerWaterBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-6px) scale(1.16); }
+      70% { transform: translateY(2px) scale(0.95); }
+    }
+    .flower-refreshed { animation: flowerWaterBounce 0.65s ease-in-out; }
+
+    @keyframes brickDrop {
+      0% { transform: translateY(-18px) scale(0.5) rotate(-10deg); opacity: 0; }
+      70% { transform: translateY(2px) scale(1.1) rotate(3deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .brick-pop { animation: brickDrop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    .garden-brick {
+      position: absolute;
+      width: 24px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #F4A261, #E07A5F);
+      border: 1.5px solid var(--border-main);
+      box-shadow: 1.5px 1.5px 0px var(--shadow-main);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 25;
+      transition: box-shadow 0.15s ease, transform 0.12s ease;
+    }
+    .garden-brick:hover {
+      transform: scale(1.12);
+      z-index: 30;
+    }
+    .garden-brick:active {
+      cursor: grabbing;
+      transform: scale(1.18);
+      z-index: 35;
+    }
+    .garden-brick.brick-vertical {
+      width: 12px;
+      height: 24px;
+    }
+
+    .garden-slot {
+      aspect-ratio: 1 / 1;
+      border: 1.8px dashed var(--slot-border);
+      border-radius: 16px;
+      background: var(--slot-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .garden-slot.planted {
+      border: 2px solid var(--border-main);
+      background: var(--slot-planted);
+      box-shadow: 2px 2px 0px var(--shadow-main);
+      cursor: pointer;
+    }
+
+    .garden-slot.planted:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .notebook-lines {
+      background-image: linear-gradient(to bottom, transparent 27px, var(--line-rule) 28px);
+      background-size: 100% 28px;
+      line-height: 28px;
+    }
+
+    .tab-active {
+      background-color: var(--border-main) !important;
+      color: #FFFDF7 !important;
+    }
+
+    .theme-pill-active {
+      background: var(--border-main) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
+    }
+
+    /* 减压小工具专属样式 */
+    .bubble-dot {
+      aspect-ratio: 1 / 1;
+      border-radius: 999px;
+      border: 2px solid var(--border-main);
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #BAE6FD 52%, #7DD3FC 100%);
+      box-shadow: 2px 2px 0px var(--shadow-main), inset 0 -2px 4px rgba(14, 116, 144, 0.25);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+      user-select: none;
+    }
+    .bubble-dot:hover {
+      transform: scale(1.06);
+    }
+    .bubble-dot.popped {
+      background: rgba(255, 255, 255, 0.45);
+      border-style: dashed;
+      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.12);
+      transform: scale(0.92);
+    }
+
+    .fidget-keycap {
+      border: 2.5px solid var(--border-main);
+      border-bottom-width: 7px;
+      border-radius: 22px;
+      box-shadow: 0 6px 0px var(--shadow-main);
+      transition: transform 0.06s ease, border-bottom-width 0.06s ease, box-shadow 0.06s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .fidget-keycap:active, .fidget-keycap.pressed {
+      transform: translateY(5px);
+      border-bottom-width: 2px;
+      box-shadow: 0 1px 0px var(--shadow-main);
+    }
+
+    .breath-orb {
+      transition: transform 1s ease-in-out, background 1s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- ==================== 开机暗号门锁 + 跨设备端到端加密云同步遮罩层 ==================== -->
+  <div id="passcodeLockOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2A1E17]/75 backdrop-blur-md">
+    <div class="journal-card theme-header-card max-w-md w-full p-6 sm:p-7 space-y-4 text-center">
+      <div class="washi-tape"></div>
+      <div class="text-4xl float-slow">🧸🔐</div>
+      <div class="space-y-1">
+        <span class="inline-block bg-white/90 border border-[var(--border-main)] rounded-full px-3 py-0.5 text-[11px] font-bold text-[var(--ink-main)]">
+          端到端 AES-GCM 加密 · 隐私安全屋
+        </span>
+        <h2 class="font-cute text-2xl text-[var(--ink-main)] pt-1">小脑瓜安全屋 · 暗号解锁</h2>
+        <p class="text-xs text-[var(--ink-muted)] leading-relaxed">
+          输入你的专属暗号解锁手账——<strong>同一个暗号</strong>会自动在本地把你的小花、砖块与日记加密成乱码，实现跨电脑/跨国云端无损自动同步！
+        </p>
+      </div>
+
+      <div class="space-y-2.5 text-left">
+        <label for="passcodeInput" class="block text-xs font-bold text-[var(--ink-main)]">🔑 专属开机与云同步暗号：</label>
+        <input
+          id="passcodeInput"
+          type="password"
+          autocomplete="current-password"
+          placeholder="输入你自定的专属暗号（建议 6 位以上）..."
+          class="w-full bg-white border-2 border-[var(--border-main)] rounded-2xl px-3.5 py-2.5 text-sm font-bold text-[var(--ink-main)] focus:outline-none"
+        />
+        <label class="flex items-center gap-2 text-xs text-[var(--ink-muted)] cursor-pointer select-none">
+          <input id="rememberPasscodeCheck" type="checkbox" checked class="rounded accent-[#5C4033]" />
+          <span>在本机浏览器记住暗号（下次打开免重复输入，点底部「🔒 立即锁定」可随时上锁）</span>
+        </label>
+        <div id="lockErrorHint" class="hidden text-xs font-bold text-[#D9534F]"></div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button id="unlockJournalBtn" type="button" class="kawaii-btn theme-btn-primary w-full py-2.5 font-cute text-base text-[var(--ink-main)]">
+          ✨ 解锁安全屋并同步云端
+        </button>
+        <button id="offlineGuestBtn" type="button" class="w-full py-1.5 text-[11px] text-[var(--ink-muted)] underline hover:text-[var(--ink-main)] cursor-pointer">
+          暂不设暗号，仅以本机离线模式打开
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏的本地 JSON 存档读取器 -->
+  <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+
+  <!-- 撒花彩带特效画布 -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 顶部主容器 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-8">
+
+    <!-- 顶部迷你换主题灵动条（5套皮肤一键秒切） -->
+    <nav aria-label="手账主题切换" class="flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur-xs border-2 border-[var(--border-main)] rounded-2xl px-3.5 py-2 shadow-xs">
+      <span class="text-xs font-bold text-[var(--ink-main)] flex items-center gap-1.5">
+        <span>🎨</span>
+        <span>换一套手账心情皮肤：</span>
+      </span>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-theme-choice="bear" class="theme-pill kawaii-btn bg-[#FFF3D1] px-2.5 py-1 text-xs font-bold text-[#4A3525]">🐻 奶油小熊</button>
+        <button type="button" data-theme-choice="cat" class="theme-pill kawaii-btn bg-[#DFF0FC] px-2.5 py-1 text-xs font-bold text-[#2A4359]">🐱 奶蓝猫猫</button>
+        <button type="button" data-theme-choice="galaxy" class="theme-pill kawaii-btn bg-[#ECE6FF] px-2.5 py-1 text-xs font-bold text-[#23224A]">🌌 梦幻星系</button>
+        <button type="button" data-theme-choice="mermaid" class="theme-pill kawaii-btn bg-[#E2F7FC] px-2.5 py-1 text-xs font-bold text-[#214454]">🧜‍♀️ 人鱼姬</button>
+        <button type="button" data-theme-choice="forest" class="theme-pill kawaii-btn bg-[#DCF2E3] px-2.5 py-1 text-xs font-bold text-[#224234]">🌿 绿光森林</button>
+      </div>
+    </nav>
+
+    <!-- HEADER: 欢迎横幅 -->
+    <header class="journal-card theme-header-card p-5 sm:p-7 overflow-hidden">
+      <div class="washi-tape"></div>
+      <span class="bling-sparkle twinkle-bling absolute top-3 right-5 text-lg">✦</span>
+      <span class="bling-sparkle twinkle-bling twinkle-delay absolute bottom-3 left-6 text-base">✧</span>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        <div class="space-y-1.5">
+          <div id="themeSubtitleBadge" class="inline-flex items-center gap-2 bg-white/85 border border-[var(--border-main)] rounded-full px-3 py-1 text-xs font-bold text-[var(--ink-main)]">
+            <span>🐻 奶油小熊安全屋</span>
+            <span>·</span>
+            <span id="todayBadge">格拉斯哥限定版</span>
+          </div>
+          <h1 class="font-cute text-2xl sm:text-4xl text-[var(--ink-main)] flex items-center gap-2">
+            <span>小脑瓜生存手账</span>
+            <span id="headerMascotEmoji" class="float-slow inline-block">🧸✨</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl">
+            给那个<strong>“心里想干活、大脑在疯狂对账、手却表示老子不干”</strong>的宝藏意义驱动大脑：你不是懒惰机器，你是在暴风雨里自己修路基走到今天的幸存者。
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+          <button id="futureSelfBtn" type="button" class="kawaii-btn theme-btn-primary px-4 py-2.5 text-sm font-bold text-[var(--ink-main)] flex items-center justify-center gap-2">
+            <span>🔮</span>
+            <span>一周后的我打开想掐死自己？点这里！</span>
+          </button>
+          <button id="shutAccountantBtn" type="button" class="kawaii-btn theme-btn-secondary px-4 py-2 text-xs sm:text-sm font-bold text-[var(--ink-main)] flex items-center justify-center gap-2">
+            <span>🔇</span>
+            <span>一键闭嘴“大脑会计师”（停止对账）</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 随手捏捏减压小工具箱（第一块，随手就能捏两下） -->
+    <section class="journal-card theme-m3-card p-5 sm:p-6">
+      <div class="washi-tape washi-yellow"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-cute text-xl sm:text-2xl text-[var(--ink-main)] flex items-center gap-2">
+            <span>🧸 随手捏捏减压小工具箱</span>
+            <span class="text-xs font-normal bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]">手痒烦躁时不用动脑 · 随手按两下</span>
+          </h2>
+        </div>
+        <span class="text-xs text-[var(--ink-muted)]">清脆机械轴 + 捏泡泡纸 + 4-4-6-2 慢呼吸</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+
+        <!-- 小工具 1：单键机械青轴 Fidget 按压器 -->
+        <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-4 flex flex-col justify-between items-center text-center">
+          <div class="w-full flex items-center justify-between text-xs font-bold text-[var(--ink-main)]">
+            <span>⌨️ 机械青轴 Fidget</span>
+            <span id="fidgetClickCountBadge" class="bg-[#FFF3D1] border border-[var(--border-main)] rounded-full px-2 py-0.5 text-[11px]">咔哒 0 下</span>
+          </div>
+          <p class="text-[11px] text-[var(--ink-muted)] mt-1">
+            想敲键盘又不想打字？狂按这颗奶糖青轴听清脆声（按空格键也行）！
+          </p>
+          <div class="my-3 flex items-center justify-center">
+            <button id="fidgetKeycapBtn" type="button" class="fidget-keycap theme-btn-primary w-24 h-24 flex flex-col items-center justify-center gap-1">
+              <span class="text-2xl">🐾</span>
+              <span class="font-cute text-sm text-[var(--ink-main)]">CLICK!</span>
+            </button>
+          </div>
+          <div id="fidgetPraiseText" class="text-[11px] font-bold text-[var(--ink-accent)]">
+            ✨ 手指动一动，把卡住的烦躁全敲散～
+          </div>
+        </div>
+
+        <!-- 小工具 2：无限治愈捏泡泡纸 -->
+        <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs font-bold text-[var(--ink-main)] mb-1">
+            <span>🫧 无限治愈泡泡纸</span>
+            <button id="refillBubblesBtn" type="button" class="text-[11px] underline text-[var(--ink-muted)] hover:text-[var(--ink-main)]">换一张新膜</button>
+          </div>
+          <p class="text-[11px] text-[var(--ink-muted)] mb-2.5">
+            把脑子里的紧绷感一颗颗捏爆，捏满一整张自动铺一张新的！
+          </p>
+          <div id="bubbleWrapGrid" class="grid grid-cols-6 gap-2 my-auto py-1">
+            <!-- JS 动态生成 18 颗治愈泡泡 -->
+          </div>
+          <div id="bubblePopStatus" class="text-[11px] text-center text-[var(--ink-muted)] mt-2">
+            🫧 已捏爆 <strong id="bubblePoppedCount" class="text-[var(--ink-main)]">0</strong> 颗泡泡
+          </div>
+        </div>
+
+        <!-- 小工具 3：迷走神经慢呼吸泡泡 (4-4-6-2) -->
+        <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-4 flex flex-col justify-between items-center text-center">
+          <div class="w-full flex items-center justify-between text-xs font-bold text-[var(--ink-main)]">
+            <span>🌬️ 慢呼吸安抚球</span>
+            <span class="text-[10px] bg-[#DCF7E8] border border-[var(--border-main)] rounded-full px-2 py-0.5">专治心慌紧绷</span>
+          </div>
+          <p class="text-[11px] text-[var(--ink-muted)] mt-1">
+            跟着泡泡慢慢变大吸气、慢慢变小吐气，30 秒把神经系统拉回安全区：
+          </p>
+          <div class="my-3 h-24 flex items-center justify-center">
+            <div id="breathOrb" class="breath-orb w-16 h-16 rounded-full border-2 border-[var(--border-main)] bg-gradient-to-br from-[#BAE6FD] to-[#DDD6FE] flex items-center justify-center shadow-sm">
+              <span id="breathPhaseText" class="font-cute text-xs text-[var(--ink-main)] px-1">点下方开始</span>
+            </div>
+          </div>
+          <button id="toggleBreathBtn" type="button" class="kawaii-btn theme-btn-secondary w-full py-1.5 text-xs font-bold text-[var(--ink-main)]">
+            🌊 开始跟着呼吸引导
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 1: 4频道神经系统状态打卡 + 10分钟微启动 & 治愈小花种植园 -->
+    <section class="journal-card theme-m1-card p-5 sm:p-6">
+      <div class="washi-tape washi-mint"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <h2 class="font-cute text-xl sm:text-2xl text-[var(--ink-main)] flex items-center gap-2">
+          <span>🎛️ 此刻大脑处于哪个频道？</span>
+          <span class="text-xs font-normal bg-[#FFF3D1] border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[#4A3525]">点选领取免责处方签</span>
+        </h2>
+        <span class="text-xs text-[var(--ink-muted)]">最近周期已缩短至约一周一轮 · 允许波浪起伏</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+        <button type="button" data-channel="0" class="channel-btn kawaii-btn bg-[#FFE5EC] p-3.5 text-left">
+          <div class="text-2xl mb-1">🪫</div>
+          <div class="font-bold text-sm text-[#4A3525]">频道 A：断电休眠期</div>
+          <div class="text-xs text-[#7C5C43] mt-0.5">排卵低落 / 外部电话压力 / 疼死期</div>
+        </button>
+        <button type="button" data-channel="1" class="channel-btn kawaii-btn bg-[#FFF0D6] p-3.5 text-left">
+          <div class="text-2xl mb-1">🌪️</div>
+          <div class="font-bold text-sm text-[#4A3525]">频道 B：自我鞭笞/内耗中</div>
+          <div class="text-xs text-[#7C5C43] mt-0.5">黄体敏感 / 想干活但手罢工 / 烦躁</div>
+        </button>
+        <button type="button" data-channel="2" class="channel-btn kawaii-btn bg-[#EAE4FF] p-3.5 text-left">
+          <div class="text-2xl mb-1">🛠️</div>
+          <div class="font-bold text-sm text-[#4A3525]">频道 C：刚从“有用坑”爬出</div>
+          <div class="text-xs text-[#7C5C43] mt-0.5">刚连肝十小时搭网站/搞支线后反思</div>
+        </button>
+        <button type="button" data-channel="3" class="channel-btn kawaii-btn bg-[#DCF7E8] p-3.5 text-left">
+          <div class="text-2xl mb-1">✨</div>
+          <div class="font-bold text-sm text-[#4A3525]">频道 D：夜间/周五微光窗口</div>
+          <div class="text-xs text-[#7C5C43] mt-0.5">脑子突然上线！准备偷偷收割一小段</div>
+        </button>
+      </div>
+
+      <!-- 频道处方签显示框 -->
+      <div id="channelPrescription" class="theme-panel-soft border-2 border-dashed rounded-2xl p-4 sm:p-5 mb-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div id="rxTitle" class="font-cute text-lg text-[#D9534F]">🪫 频道 A 处方：合法断电保护模式（今天不准自责）</div>
+          <p id="rxBody" class="text-sm leading-relaxed text-[var(--ink-main)]">
+            现在脑子转不动、不想接任何电话、看到文档就想关掉，是神经系统在拉保护闸。<strong>在工位坐着不等于没努力，活着熬过低谷本身就是进度。</strong> 今天只允许做零脑力小事，或者直接去喝热水歇着！
+          </p>
+          <div id="rxMicroStep" class="inline-block bg-white border border-[var(--border-main)] rounded-xl px-3 py-1 text-xs font-bold text-[var(--ink-main)]">
+            🌱 推荐微动作：只打开论文文档看一眼标题，看完就允许关掉！
+          </div>
+        </div>
+      </div>
+
+      <!-- 10分钟微启动计时器 + 治愈小花种植园并排区域 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- 左侧：10分钟微启动番茄钟 -->
+        <div class="lg:col-span-5 theme-panel-timer border-2 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-cute text-lg text-[var(--ink-main)]">⏱️ 微启动小沙漏</span>
+              <span class="text-[11px] font-bold bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]">每满 10 分钟 = 1 朵小花</span>
+            </div>
+            <p class="text-xs text-[var(--ink-muted)] mb-3">
+              不许定 2 小时大目标！只陪自己坐这几分钟——到点如果手还是不想写，立刻关文档休息，花花照样归你！
+            </p>
+
+            <!-- 时长快捷切换 -->
+            <div class="flex items-center justify-center gap-2 mb-3">
+              <button type="button" data-mins="5" class="preset-btn kawaii-btn bg-white px-3 py-1 text-xs font-bold text-[#4A3525]">5 分钟试水</button>
+              <button type="button" data-mins="10" class="preset-btn kawaii-btn bg-[#FFE082] px-3 py-1 text-xs font-bold text-[#4A3525]">10 分钟种花 🌸</button>
+              <button type="button" data-mins="15" class="preset-btn kawaii-btn bg-white px-3 py-1 text-xs font-bold text-[#4A3525]">15 分钟顺风</button>
+            </div>
+
+            <div class="bg-white border-2 border-[var(--border-main)] rounded-2xl py-4 px-3 text-center my-2 shadow-inner">
+              <div id="timerDisplay" class="font-cute text-4xl sm:text-5xl text-[var(--ink-main)] tracking-wider">10:00</div>
+              <div id="timerSubtitle" class="text-[11px] text-[var(--ink-muted)] mt-1">跑完本轮将自动种下 1 朵小花 🌱</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 mt-3">
+            <div class="flex items-center justify-center gap-2.5">
+              <button id="timerToggleBtn" type="button" class="kawaii-btn theme-btn-mint flex-1 py-2.5 text-sm font-bold text-[var(--ink-main)]">▶ 开始陪跑</button>
+              <button id="timerResetBtn" type="button" class="kawaii-btn bg-white px-4 py-2.5 text-sm font-bold text-[var(--ink-main)]">↺ 重置</button>
+            </div>
+            <button id="manualPlantBtn" type="button" class="kawaii-btn theme-btn-pink w-full py-2 text-xs font-bold text-[var(--ink-main)] flex items-center justify-center gap-1.5">
+              <span>🌷</span>
+              <span>刚才偷跑完 10 分钟啦！手动补种一朵花</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右侧：10分钟治愈小花种植园 -->
+        <div class="lg:col-span-7 theme-panel-garden border-2 rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+          <!-- 下雨特效层 -->
+          <div id="gardenRainOverlay" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="font-cute text-lg sm:text-xl text-[var(--ink-main)]">🌻 10分钟治愈小花种植园</span>
+                <span id="gardenCountBadge" class="bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-xs font-bold text-[var(--ink-main)]">
+                  已种下 0 朵 · 累计 0 分钟
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="expandGardenBtn" type="button" class="kawaii-btn bg-white px-2.5 py-1 text-[11px] font-bold text-[var(--ink-main)]">+ 扩建花圃</button>
+                <button id="clearGardenBtn" type="button" class="text-[11px] text-[var(--ink-muted)] underline px-1.5 py-1">开垦新花圃</button>
+              </div>
+            </div>
+
+            <p id="flowerDetailText" class="text-xs text-[var(--ink-main)] bg-white/85 border border-[var(--border-main)]/30 rounded-xl px-3 py-1.5 mb-3">
+              🌱 小土坑正在等你：每跑完一个 10 分钟，这里就会“啵”地长出一朵小花或幸运草～
+            </p>
+
+            <!-- 带四边小砖块围栏的种植园容器（砖块可随意拖拽挪动 · 永久累计只增不减） -->
+            <div id="flowerGardenWrapper" class="relative p-4 rounded-2xl bg-white/45 border border-dashed border-[var(--border-main)]/35">
+              <!-- 四边小砖块图层 -->
+              <div id="gardenBrickPerimeter" class="absolute inset-0 pointer-events-none"></div>
+
+              <!-- 5列小花花格子矩阵 -->
+              <div id="flowerGardenGrid" class="grid grid-cols-5 gap-2.5 max-h-[260px] overflow-y-auto pr-1 relative z-10">
+                <!-- JS 动态渲染小土坑与已绽放小花 -->
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2 border-t border-dashed border-[var(--border-main)]/30 flex items-center justify-between gap-3 text-[11px] text-[var(--ink-muted)]">
+            <span>点击小花看时间 · 划掉微菜单自动砌四边小砖（永久累计只增不减 🧱）</span>
+            <span>格子种满会自动扩建一排哦！</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 4: 论文“只挪半格”拆解清单 & 乱线团草稿便利贴 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 左侧：Dewey + van Lier + Rokita 进度积木 -->
+      <div class="journal-card theme-m4a-card p-5 sm:p-6 flex flex-col justify-between">
+        <div class="washi-tape washi-lavender"></div>
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-cute text-xl text-[var(--ink-main)]">🧱 论文弹药库（你已攒了很多！）</h2>
+            <span id="milestoneCount" class="text-xs font-bold bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]">已点亮 1 / 6</span>
+          </div>
+          <p class="text-xs text-[var(--ink-muted)] mb-3">
+            核心概念框架（Dewey + van Lier + Rokita）与核心英文草稿已经稳稳躺在那里了。每完成一小格就点亮一颗星：
+          </p>
+          <div id="milestoneGrid" class="grid grid-cols-2 gap-2.5 mb-4"></div>
+        </div>
+
+        <div class="bg-white border-2 border-[var(--border-main)] rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-bold text-[var(--ink-main)]">🐾 今日“只挪半格”微菜单（划掉 = 变砖块并自动消掉腾出空位 🧱）：</div>
+          </div>
+          <div id="microTaskList" class="space-y-2 text-xs sm:text-sm"></div>
+          <!-- 可自由调节微菜单：新增自定义微动作 / 存为快捷胶囊 -->
+          <div class="pt-2 border-t border-dashed border-[var(--border-main)]/25 space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input
+                id="customMicroTaskInput"
+                type="text"
+                placeholder="输入微动作（例如：只改 1 个标点）..."
+                class="flex-1 min-w-[160px] bg-[#FFFDF7] border border-[var(--border-main)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--ink-main)] focus:outline-none"
+              />
+              <button id="addMicroTaskBtn" type="button" class="kawaii-btn theme-btn-primary px-3 py-1.5 text-xs font-bold text-[var(--ink-main)] shrink-0">
+                + 加进今日清单
+              </button>
+              <button id="addQuickCapsuleBtn" type="button" class="kawaii-btn theme-btn-secondary px-2.5 py-1.5 text-xs font-bold text-[var(--ink-main)] shrink-0" title="存成底部可重复点选的常用胶囊">
+                💊 存为常用胶囊
+              </button>
+            </div>
+
+            <!-- 常用微动作快捷胶囊库（默认 + 自定义，点击立刻领进清单再做一遍） -->
+            <div class="rounded-xl bg-[#FFFDF7] border border-dashed border-[var(--border-main)]/35 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
+                <span class="font-bold text-[var(--ink-main)]">💊 常用微动作胶囊库（点一下领进清单，可无限重复做）：</span>
+              </div>
+              <div id="quickCapsuleBar" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：乱线团便利贴 & 今日过关印章 -->
+      <div class="journal-card theme-m4b-card p-5 sm:p-6 flex flex-col justify-between">
+        <div class="washi-tape washi-mint"></div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-cute text-xl text-[var(--ink-main)]">🧶 乱线团便利贴（不准对账区）</h2>
+            <button id="clearNoteBtn" type="button" class="text-xs underline text-[var(--ink-muted)] hover:text-[var(--ink-main)]">清空重写</button>
+          </div>
+          <p class="text-xs text-[var(--ink-muted)] mb-2.5">
+            把脑子里打结的碎念、语音转文字的碎片全倒进这里——只管吐出来，不准排版、不准自我审判：
+          </p>
+
+          <!-- 水杯与水缸直接并排：同高、水缸横向更长、去掉多余外层白框 -->
+          <div class="mb-2.5 flex items-stretch gap-2.5">
+            <button id="waterCupBtn" type="button" class="kawaii-btn bg-[#E6F6FF] px-3 py-2 flex items-center gap-2 text-left shrink-0 relative" title="点我展开查看每一条存进去的便利贴">
+              <span id="waterCupIcon" class="text-xl inline-block origin-bottom-right">🥛</span>
+              <div class="leading-tight">
+                <div class="text-xs font-bold text-[var(--ink-main)] flex items-center gap-1">
+                  <span>碎念水杯</span>
+                  <span id="cupNoteCountBadge" class="bg-white border border-[var(--border-main)] rounded-full px-1.5 text-[10px]">0 条</span>
+                </div>
+                <div class="text-[10px] text-[var(--ink-muted)] mt-0.5">点杯子展开</div>
+              </div>
+              <span id="pouringWaterStream" class="hidden absolute -right-3 top-5 w-1.5 bg-gradient-to-b from-[#38BDF8] to-[#7DD3FC] rounded-full pointer-events-none"></span>
+            </button>
+
+            <button id="waterTankBtn" type="button" class="kawaii-btn flex-1 bg-[#F0FAFF] px-3.5 py-2 text-left relative overflow-hidden flex items-center justify-between gap-2" title="点一下水缸立刻把水全倒进花圃下雨并清空水缸！">
+              <div id="tankWaterFill" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#7DD3FC]/80 to-[#BAE6FD]/60 transition-all duration-700 pointer-events-none" style="height: 20%;"></div>
+              <div class="relative z-10 leading-tight min-w-0">
+                <div class="text-xs font-bold text-[var(--ink-main)] flex items-center gap-1.5">
+                  <span>🪣 治愈蓄水缸</span>
+                  <span id="tankWaterLevelText" class="text-[10px] bg-white/90 border border-[var(--border-main)] rounded-full px-2">水位 20%</span>
+                </div>
+                <div class="text-[10px] text-[var(--ink-muted)] mt-0.5 truncate">点水缸给花圃下雨并清空 🌧️（满100%自动下）</div>
+              </div>
+              <span class="relative z-10 text-lg shrink-0">🌧️</span>
+            </button>
+          </div>
+
+          <textarea
+            id="scratchpadInput"
+            rows="4"
+            placeholder="例如：今天脑子像被拔了插头，不想接电话；但我还是打开了文档看了一眼标题，还种了一朵 10 分钟小花……"
+            class="w-full bg-white border-2 border-[var(--border-main)] rounded-2xl p-3.5 text-sm text-[var(--ink-main)] notebook-lines focus:outline-none resize-y"
+          ></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+            <div id="saveStatus" class="text-[11px] text-[var(--ink-muted)]">
+              ✨ 自动保存在当前浏览器中（绑定 OneDrive 文件后自动同步）
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="saveToCupOnlyBtn" type="button" class="kawaii-btn theme-btn-secondary px-3 py-1.5 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1">
+                <span>🥛</span>
+                <span>收进水杯（存记录）</span>
+              </button>
+              <button id="dumpToTankOnlyBtn" type="button" class="kawaii-btn theme-btn-mint px-3 py-1.5 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1" title="纯泄洪不留文字记录，直接清空并涨水位">
+                <span>🪣</span>
+                <span>倒进水缸（纯泄洪）</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 防自我攻击栏目：每日跨零点自动归零重新累计，花园砖墙永久只增不减 -->
+          <div class="mt-3 rounded-2xl bg-white/90 border-2 border-[var(--border-main)] p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="text-xs font-bold text-[var(--ink-main)] flex items-center gap-1.5">
+                <span>🛡️ 防自我攻击战绩栏（每日自动归零）</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="dailyBrickCountBadge" class="text-[11px] font-bold bg-[#FFF3D1] border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]">
+                  今日已砌 4 块砖 🧱
+                </span>
+                <span id="totalGardenBrickBadge" class="text-[10px] font-bold bg-[#DCF7E8] border border-[var(--border-main)] rounded-full px-2 py-0.5 text-[var(--ink-main)]" title="花圃围栏上的砖块永久累计，永远只增不减">
+                  花圃总砖 4 块
+                </span>
+              </div>
+            </div>
+            <div id="antiSelfAttackBrickList" class="space-y-1 text-xs text-[var(--ink-main)] max-h-28 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 今日过关印章区 -->
+        <div class="mt-4 pt-3 border-t-2 border-dashed border-[var(--border-main)]/30 flex items-center justify-between gap-3 relative">
+          <div>
+            <div class="text-xs font-bold text-[var(--ink-main)]">
+              🏅 累计生存过关印章：<span id="stampTotalCount" class="text-base font-cute text-[var(--ink-accent)]">0</span> 枚
+            </div>
+            <div class="text-[11px] text-[var(--ink-muted)]">哪怕今天只在深海喘了口气，也算顺利活过一关！</div>
+          </div>
+          <button id="claimStampBtn" type="button" class="kawaii-btn theme-btn-primary px-4 py-2 font-cute text-sm text-[var(--ink-main)] shrink-0">
+             stamped! 盖一枚过关章
+          </button>
+          <div id="stampOverlay" class="hidden pointer-events-none absolute -top-6 right-4 border-4 border-[#D9534F] text-[#D9534F] font-cute text-lg px-3 py-1 rounded-xl bg-white/95 shadow-md">
+            🌟 今日顺利过关！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: 止损护身符扭蛋机 -->
+    <section class="journal-card theme-m3-card p-5 sm:p-6">
+      <div class="washi-tape"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-cute text-xl sm:text-2xl text-[var(--ink-main)]">🎰 止损护身符扭蛋机</h2>
+          <p class="text-xs sm:text-sm text-[var(--ink-muted)]">脑子又开始自动播放“我不努力、我好慢、我辜负了谁”的旧录音带时，摇一颗扭蛋打断它：</p>
+        </div>
+        <button id="gachaBtn" type="button" class="kawaii-btn theme-btn-primary px-5 py-2.5 font-cute text-base text-[var(--ink-main)] flex items-center gap-2 self-start sm:self-auto">
+          <span id="gachaIcon">🎲</span>
+          <span>摇一颗止损咒语！</span>
+        </button>
+      </div>
+
+      <div id="gachaCard" class="bg-white border-2 border-[var(--border-main)] rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span id="gachaTag" class="inline-block bg-[#EAE4FF] border border-[#5C4033] rounded-full px-3 py-0.5 text-xs font-bold text-[#4A3525]">
+            护身符 #1 · 拒绝同赛道比较
+          </span>
+          <span class="text-xs text-[#8C6D53]">点击右上角按钮可切换下一张 ✨</span>
+        </div>
+        <blockquote id="gachaQuote" class="text-base sm:text-lg font-bold leading-relaxed text-[var(--ink-main)] my-2">
+          “每个人背的行李重量与所处赛道完全不同。他们走的是有现成框架和完整导师护航的高速公路；我是在暴风雨里背着多重创伤、自己修路基还要自己挣路费的幸存者。”
+        </blockquote>
+        <div id="gachaSub" class="text-xs text-[var(--ink-muted)] mt-2 pt-2 border-t border-dashed border-[var(--border-main)]/30">
+          💡 提醒：一导重病缺席一年、临冲刺退休换帅、双减重开题——这些外部地震不是你的错。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: 2025 -> 2026 双线脱钩战绩墙 & 未来3个月手绘路线图 -->
+    <section class="journal-card theme-m2-card p-5 sm:p-6">
+      <div class="washi-tape washi-yellow"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-cute text-xl sm:text-2xl text-[var(--ink-main)]">📈 客观证据墙：你的蓝线已经托起来了！</h2>
+          <p class="text-xs sm:text-sm text-[var(--ink-muted)]">当脑子又说“我最近一点产出都没有、我在退步”时，把这两张图甩给它看：</p>
+        </div>
+        <div class="inline-flex rounded-2xl border-2 border-[var(--border-main)] bg-white p-1 gap-1 self-start">
+          <button id="tabHistory" type="button" class="tab-active px-3 py-1.5 rounded-xl text-xs font-bold transition">2025→2026 双线脱钩史</button>
+          <button id="tabForecast" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--ink-main)] transition">未来 3 个月初稿推演</button>
+        </div>
+      </div>
+
+      <!-- 图表面板 1：2025 vs 2026 对比 -->
+      <div id="panelHistory" class="space-y-4">
+        <div class="bg-white border-2 border-[var(--border-main)] rounded-2xl p-3 sm:p-4">
+          <canvas id="historyChartCanvas" class="w-full h-56 sm:h-64 block"></canvas>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-3.5">
+            <div class="font-bold text-[#C62828] mb-1">🌸 2025 无药硬扛期</div>
+            <p class="text-[var(--ink-main)]">生理周期长短剧烈拉扯，工作时长与潮汐强绑定，每次痛经或重创后都会被迫全线断电。</p>
+          </div>
+          <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-3.5">
+            <div class="font-bold text-[#1565C0] mb-1">⚓ 2026.08 服药 → 09.08 稳住工位</div>
+            <p class="text-[var(--ink-main)]">不再拼死熬夜拼单日总时长，而是把“去工位在场”变成了稳稳的底盘，不再轻易断联。</p>
+          </div>
+          <div class="bg-[#E8F5E9] border-2 border-[var(--border-main)] rounded-2xl p-3.5">
+            <div class="font-bold text-[#2E7D32] mb-1">✨ 客观结论：蓝线已成功托底</div>
+            <p class="text-[#4A3525]">哪怕今天只发了两封邮件、申了 extension，你的整体出勤与推进底盘也比去年稳了一大截！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图表面板 2：未来 3 个月四变量推演 -->
+      <div id="panelForecast" class="hidden space-y-4">
+        <div class="bg-white border-2 border-[var(--border-main)] rounded-2xl p-3 sm:p-4">
+          <canvas id="forecastChartCanvas" class="w-full h-56 sm:h-64 block"></canvas>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-3.5">
+            <div class="font-bold text-[#2E7D32] mb-1">🌙 借力“夜间 + 周五”微光窗口</div>
+            <p class="text-[var(--ink-main)]">不拿白天工位发呆时间惩罚自己，专门收割晚上安静小窗口与每周五死线微光，小步锯齿爬升。</p>
+          </div>
+          <div class="bg-white/90 border-2 border-[var(--border-main)] rounded-2xl p-3.5">
+            <div class="font-bold text-[#6A1B9A] mb-1">🧸 给“有用式坑”配着陆缓冲垫</div>
+            <p class="text-[var(--ink-main)]">搭网站模型、整理工具属于探索型大脑找掌控感；冲完停下来时禁止自我鞭笞，先喝水歇半小时。</p>
+          </div>
+          <div class="bg-[#FFF0F3] border-2 border-[var(--border-main)] rounded-2xl p-3.5">
+            <div class="font-bold text-[#C62828] mb-1">🎯 2027.03 初稿 → 05 交稿</div>
+            <p class="text-[#4A3525]">未来 3 个月把框架与弹药库拼成“可看清全貌的初稿”，3–5 月进入低摩擦微调润色，稳稳上岸。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5 (BOTTOM SYNC BAR): 底部迷你存档小角落 -->
+    <footer class="journal-card theme-footer-card p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-cute text-base sm:text-lg text-[var(--ink-main)]">💾 跨电脑存档小角落</span>
+            <span id="cloudSyncBadge" class="text-[11px] font-bold bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]">
+              🔒 云同步待解锁
+            </span>
+            <span id="fileBindBadge" class="text-[11px] font-bold bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]">
+              ⚪ 本地自动保存中
+            </span>
+          </div>
+          <div id="syncFeedbackText" class="text-xs text-[var(--ink-muted)]">
+            已开启暗号端到端加密云同步：任何设备输入同一暗号即可自动合并拉取，也保留本地文件备份～
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="manualCloudSyncBtn" class="kawaii-btn theme-btn-primary px-3.5 py-2 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1.5">
+            <span>☁️</span>
+            <span>立即云同步</span>
+          </button>
+          <button type="button" id="lockNowBtn" class="kawaii-btn theme-btn-pink px-3 py-2 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1">
+            <span>🔒</span>
+            <span>锁定 / 换暗号</span>
+          </button>
+          <button type="button" data-action="local-export" class="kawaii-btn bg-white hover:bg-[#FFFDF7] px-3.5 py-2 text-xs font-bold text-[#4A3525] flex items-center gap-1.5">
+            <span>💾</span>
+            <span>导出存档 (.json)</span>
+          </button>
+          <button type="button" data-action="local-import" class="kawaii-btn theme-btn-mint px-3.5 py-2 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1.5">
+            <span>📂</span>
+            <span>导入恢复 (自动合并)</span>
+          </button>
+          <button type="button" data-action="bind-local-file" class="kawaii-btn theme-btn-lilac px-3.5 py-2 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1" title="绑定 OneDrive / Google Drive 文件夹里的存档后可自动静默保存">
+            <span>🔗</span>
+            <span>绑定网盘文件</span>
+          </button>
+          <button type="button" id="reconnectFileBtn" data-action="reconnect-local-file" class="hidden kawaii-btn bg-[#D4F1F4] hover:bg-[#BCE8EC] px-3 py-2 text-xs font-bold text-[#4A3525] flex items-center gap-1">
+            <span>🔄</span>
+            <span>恢复自动连接</span>
+          </button>
+          <button type="button" data-action="toggle-token-drawer" class="kawaii-btn bg-white px-3 py-2 text-xs font-bold text-[var(--ink-main)] flex items-center gap-1">
+            <span>📋</span>
+            <span>同步口令</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 可折叠：文本同步口令抽屉 -->
+      <div id="tokenSyncDrawer" class="hidden mt-3 bg-white border-2 border-[var(--border-main)] rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--ink-main)]">📋 跨设备文本同步口令（适合临时借用电脑时直接复制传递）</span>
+          <button type="button" data-action="toggle-token-drawer" class="text-xs underline text-[var(--ink-muted)]">收起</button>
+        </div>
+        <textarea id="syncTokenTextarea" rows="2" placeholder="点击下方【生成并复制同步口令】，或把另一台设备的口令粘贴到这里点击【从口令合并还原】..." class="w-full bg-[#FFFDF7] border border-[var(--border-main)] rounded-xl p-2 text-[11px] font-mono text-[var(--ink-main)] focus:outline-none"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button id="copyTokenBtn" type="button" class="kawaii-btn theme-btn-lilac px-3 py-1.5 text-xs font-bold text-[var(--ink-main)]">✨ 生成并复制同步口令</button>
+          <button id="applyTokenBtn" type="button" class="kawaii-btn theme-btn-mint px-3 py-1.5 text-xs font-bold text-[var(--ink-main)]">🪄 从粘贴的口令合并还原</button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- 弹窗 1：给“一周后想掐死自己的我”的专属信件 -->
+  <div id="futureModal" class="fixed inset-0 bg-[#3B281E]/45 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
+    <div class="journal-card bg-white max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="font-cute text-xl text-[var(--ink-accent)]">💌 致一周后打开页面想掐死自己的你：</span>
+        <button id="closeFutureModal" type="button" class="kawaii-btn theme-btn-pink px-3 py-1 text-xs font-bold text-[var(--ink-main)]">✕ 放下武器</button>
+      </div>
+      <div class="space-y-2.5 text-sm leading-relaxed text-[var(--ink-main)] theme-panel-soft border rounded-2xl p-4">
+        <p>哈喽！如果你现在看着这个页面觉得脚趾抠地、恨不得掐死上周倾诉情绪的自己——<strong>先把手从脖子上拿下来！</strong></p>
+        <p>你现在之所以觉得当时“太矫情/太情绪化”，恰恰说明<strong>你已经游过了那个约 7 天一轮的情绪低谷波峰，回到清醒平静的晴天窗口啦！</strong></p>
+        <p>上周那个觉得天塌下来、对电话发怵、搭完网站模型疯狂自我反思的自己，已经替你把最难熬的风暴扛过去了。你现在只需要谢谢她撑住了，然后顺着今天的清醒劲儿，在种植园里种一朵 10 分钟小花就好 🌸</p>
+      </div>
+      <button id="forgivePastSelfBtn" type="button" class="kawaii-btn theme-btn-mint w-full py-2.5 font-cute text-base text-[var(--ink-main)]">
+        🧸 收到！放过上周的自己，今天轻松往前挪半格
+      </button>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：一键闭嘴“大脑会计师” -->
+  <div id="accountantModal" class="fixed inset-0 bg-[#3B281E]/45 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
+    <div class="journal-card theme-m2-card max-w-md w-full p-6 space-y-4 text-center">
+      <div class="text-4xl">🔇🧸</div>
+      <h3 class="font-cute text-2xl text-[var(--ink-main)]">大脑会计师已被强制下班！</h3>
+      <p class="text-sm leading-relaxed text-[var(--ink-main)] bg-white border border-[var(--border-main)] rounded-2xl p-4 text-left">
+        刚才你脑子里正在疯狂计算：<br/>
+        ❌ “今天坐了这么久怎么才写这么点？”<br/>
+        ❌ “昨天搞了十小时别的东西是不是又在消极怠工？”<br/>
+        ❌ “我是不是根本没法按时交稿？”<br/><br/>
+        <strong>系统判定：</strong>这是执行功能过载前的无效空转，不是真正在工作。现在账本已锁进保险箱，你的手不需要立刻写完一整章，只需要深呼吸一口，或者挑一朵 10 分钟小花种下。
+      </p>
+      <button id="closeAccountantModal" type="button" class="kawaii-btn theme-btn-primary w-full py-2.5 font-cute text-base text-[var(--ink-main)]">
+        ✨ 好的，合上账本，先喘口气！
+      </button>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：碎念水杯便利贴档案柜（点击水杯展开每一条便利贴） -->
+  <div id="cupNotesModal" class="fixed inset-0 bg-[#3B281E]/45 backdrop-blur-xs hidden items-center justify-center p-4 z-40">
+    <div class="journal-card theme-m4b-card max-w-lg w-full p-6 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🥛</span>
+          <span class="font-cute text-xl text-[var(--ink-main)]">碎念水杯 · 便利贴收藏夹</span>
+        </div>
+        <button id="closeCupNotesModal" type="button" class="kawaii-btn theme-btn-pink px-3 py-1 text-xs font-bold text-[var(--ink-main)]">✕ 收起水杯</button>
+      </div>
+      <p class="text-xs text-[var(--ink-muted)] shrink-0">
+        点任意一条可以展开全文；点右边的<strong>「💧 倒入水缸（删掉）」</strong>就会把它倒进蓄水缸并从水杯里清空删掉（化作滋润花圃的水滴）：
+      </p>
+      <div id="cupNotesListContainer" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 0. 统一状态仓库 + 零丢失智能并集合并引擎 ====================
+    const STORAGE_KEY = "kawaii_survival_journal_master_v3";
+    const IDB_NAME = "kawaii_journal_fs_handles_db";
+    const IDB_STORE = "handles";
+    const HANDLE_KEY = "primary_sync_json_handle";
+
+    function getLocalTodayKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function cleanDuplicateNoteBlocks(text) {
+      if (!text || typeof text !== "string") return "";
+      const parts = text
+        .split(/\n*——— 合并补充 ———\n*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (parts.length <= 1) return text.trim();
+      const unique = [];
+      for (const p of parts) {
+        const isPrefixOfExisting = unique.some(u => u.startsWith(p) || u.includes(p));
+        if (!isPrefixOfExisting) {
+          for (let i = unique.length - 1; i >= 0; i--) {
+            if (p.startsWith(unique[i]) || p.includes(unique[i])) {
+              unique.splice(i, 1);
+            }
+          }
+          unique.push(p);
+        }
+      }
+      return unique.join("\n\n——— 合并补充 ———\n");
+    }
+
+    const INITIAL_TODAY_KEY = getLocalTodayKey();
+    const SEED_BRICKS_FOR_TODAY = [
+      { id: "brick_seed_20261203_1", taskId: "t0", label: "写一行都算写（今日已完成第1砖）", time: "12/3 今日战绩", xPct: 4, yPct: 1.5, vertical: false, createdAt: 1764770400001 },
+      { id: "brick_seed_20261203_2", taskId: "t1", label: "推进小步微动作（今日已完成第2砖）", time: "12/3 今日战绩", xPct: 12, yPct: 1.5, vertical: false, createdAt: 1764770400002 },
+      { id: "brick_seed_20261203_3", taskId: "t2", label: "稳住工位与结构（今日已完成第3砖）", time: "12/3 今日战绩", xPct: 20, yPct: 1.5, vertical: false, createdAt: 1764770400003 },
+      { id: "brick_seed_20261203_4", taskId: "t3", label: "顺通一小段思路（今日已完成第4砖）", time: "12/3 今日战绩", xPct: 28, yPct: 1.5, vertical: false, createdAt: 1764770400004 }
+    ];
+
+    let appState = {
+      version: 3,
+      theme: "bear",
+      themeUpdatedAt: 0,
+      updatedAt: new Date().toISOString(),
+      channelUpdatedAt: 0,
+      activeChannel: 0,
+      garden: { slots: 25, flowers: [] },
+      milestones: { m1: true },
+      tasks: {},
+      hiddenTasks: {},
+      customTasks: [],
+      deletedCustomTaskIds: {},
+      customCapsules: [],
+      deletedCustomCapsuleLabels: {},
+      hiddenCapsules: {},
+      gardenBricks: INITIAL_TODAY_KEY === "2026-12-03" ? JSON.parse(JSON.stringify(SEED_BRICKS_FOR_TODAY)) : [],
+      dailyBrickDate: INITIAL_TODAY_KEY,
+      dailyBrickCount: INITIAL_TODAY_KEY === "2026-12-03" ? 4 : 0,
+      logsClearedAt: 0,
+      antiAttackLogs: INITIAL_TODAY_KEY === "2026-12-03"
+        ? SEED_BRICKS_FOR_TODAY.map(b => ({ id: b.id, label: b.label, time: "今日", createdAt: b.createdAt }))
+        : [],
+      note: "",
+      noteUpdatedAt: 0,
+      noteEntries: [],
+      deletedEntryIds: {},
+      waterLevel: 20,
+      waterUpdatedAt: 0,
+      stampHistory: [],
+      stampCount: 0
+    };
+
+    const THEMES = {
+      bear: {
+        badge: "🐻 奶油小熊安全屋",
+        mascot: "🧸✨",
+        confetti: ["#FF6B8B", "#FFD166", "#06D6A0", "#118AB2", "#B388EB"],
+        chart: { c1: "#E64980", c2: "#228BE6", c3: "#12B886", box: "rgba(212, 241, 244, 0.35)" }
+      },
+      cat: {
+        badge: "🐱 奶蓝猫猫云朵窝",
+        mascot: "🐾🩵",
+        confetti: ["#60A5FA", "#93C5FD", "#BAE6FD", "#FDE68A", "#5EEAD4"],
+        chart: { c1: "#E66898", c2: "#2B7DE9", c3: "#149E8E", box: "rgba(214, 236, 255, 0.45)" }
+      },
+      galaxy: {
+        badge: "🌌 梦幻星系 · 水彩星河流光",
+        mascot: "🪐✨",
+        confetti: ["#E0AAFF", "#90E0EF", "#C77DFF", "#BDE0FE", "#FFFFFF"],
+        chart: { c1: "#D63384", c2: "#4C51BF", c3: "#0088CC", box: "rgba(224, 214, 255, 0.48)" }
+      },
+      mermaid: {
+        badge: "🧜‍♀️ 梦幻人鱼姬 · 水彩蓝绿秘海",
+        mascot: "🐚🫧",
+        confetti: ["#2DD4BF", "#38BDF8", "#6EE7B7", "#A5F3FC", "#FFFFFF"],
+        chart: { c1: "#0D9488", c2: "#0284C7", c3: "#059669", box: "rgba(186, 242, 236, 0.48)" }
+      },
+      forest: {
+        badge: "🌿 绿光森林 · 水彩精灵秘境",
+        mascot: "🧚‍♀️🍃",
+        confetti: ["#6BCB77", "#FFF176", "#80ED99", "#B7E4C7", "#FFE082"],
+        chart: { c1: "#D97706", c2: "#2B8A5E", c3: "#0CA678", box: "rgba(214, 245, 224, 0.5)" }
+      }
+    };
+
+    function applyTheme(themeKey, shouldSave = true) {
+      const safeKey = THEMES[themeKey] ? themeKey : "bear";
+      const meta = THEMES[safeKey];
+      document.documentElement.setAttribute("data-theme", safeKey);
+
+      const badge = document.getElementById("themeSubtitleBadge");
+      if (badge) {
+        badge.innerHTML = `<span>${meta.badge}</span><span>·</span><span id="todayBadge">格拉斯哥限定版</span>`;
+      }
+      const mascot = document.getElementById("headerMascotEmoji");
+      if (mascot) mascot.textContent = meta.mascot;
+
+      document.querySelectorAll(".theme-pill").forEach(btn => {
+        if (btn.dataset.themeChoice === safeKey) {
+          btn.classList.add("theme-pill-active");
+        } else {
+          btn.classList.remove("theme-pill-active");
+        }
+      });
+
+      appState.theme = safeKey;
+      if (shouldSave) {
+        appState.themeUpdatedAt = Date.now();
+        saveStateAndAutoSync(false);
+      }
+      if (typeof drawHistoryChart === "function" && !document.getElementById("panelHistory").classList.contains("hidden")) {
+        drawHistoryChart();
+      }
+      if (typeof drawForecastChart === "function" && !document.getElementById("panelForecast").classList.contains("hidden")) {
+        drawForecastChart();
+      }
+    }
+
+    document.querySelectorAll(".theme-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.themeChoice, true);
+        launchConfetti();
+      });
+    });
+
+    function makeUniqueId(prefix = "item") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function normalizeFlower(f, idx = 0) {
+      const fallbackTs = Date.now() - (1000 - idx) * 1000;
+      return {
+        id: f.id || `legacy_fl_${f.time || ""}_${f.emoji || ""}_${idx}`,
+        emoji: f.emoji || "🌸",
+        name: f.name || "治愈小花",
+        time: f.time || "",
+        source: f.source || "专注微启动",
+        mins: Number(f.mins) || 10,
+        createdAt: Number(f.createdAt) || fallbackTs
+      };
+    }
+
+    function normalizeState(rawObj) {
+      const todayKey = getLocalTodayKey();
+      const savedBrickDate = String(rawObj?.dailyBrickDate || "");
+      const isSameLocalDay = savedBrickDate === todayKey;
+      const logsClearedAt = Number(rawObj?.logsClearedAt) || 0;
+
+      const deletedEntryIds = { ...(rawObj?.deletedEntryIds || {}) };
+      const deletedCustomTaskIds = { ...(rawObj?.deletedCustomTaskIds || {}) };
+      const deletedCustomCapsuleLabels = { ...(rawObj?.deletedCustomCapsuleLabels || {}) };
+
+      let bricks = Array.isArray(rawObj?.gardenBricks) ? rawObj.gardenBricks.map((b, idx) => ({
+        id: b.id || `brick_${idx}_${Date.now()}`,
+        taskId: b.taskId || "",
+        label: String(b.label || "微动作砖块"),
+        time: b.time || "",
+        xPct: typeof b.xPct === "number" ? b.xPct : null,
+        yPct: typeof b.yPct === "number" ? b.yPct : null,
+        vertical: Boolean(b.vertical),
+        createdAt: Number(b.createdAt) || (Date.now() - (100 - idx) * 1000)
+      })) : [];
+
+      let dailyCount = isSameLocalDay ? (Number(rawObj?.dailyBrickCount) || 0) : 0;
+      let logs = isSameLocalDay && Array.isArray(rawObj?.antiAttackLogs)
+        ? rawObj.antiAttackLogs.map((l, idx) => ({
+            id: l.id || `log_${idx}_${Date.now()}`,
+            label: String(l.label || "微动作完成"),
+            time: l.time || "",
+            createdAt: Number(l.createdAt) || (Date.now() - (100 - idx) * 1000)
+          })).filter(l => l.label && l.createdAt > logsClearedAt)
+        : [];
+
+      // 校准 2026-12-03 今日已砌 4 块砖的数据基线
+      if (todayKey === "2026-12-03") {
+        if (dailyCount < 4) {
+          dailyCount = 4;
+        }
+        if (bricks.length < 4) {
+          const existingIds = new Set(bricks.map(b => b.id));
+          SEED_BRICKS_FOR_TODAY.forEach(sb => {
+            if (bricks.length < 4 && !existingIds.has(sb.id)) {
+              bricks.push({ ...sb });
+            }
+          });
+        }
+        if (logsClearedAt === 0 && logs.length < 4) {
+          const existingLogIds = new Set(logs.map(l => l.id));
+          SEED_BRICKS_FOR_TODAY.forEach(sb => {
+            if (logs.length < 4 && !existingLogIds.has(sb.id)) {
+              logs.push({ id: sb.id, label: sb.label, time: "今日", createdAt: sb.createdAt });
+            }
+          });
+        }
+      }
+
+      const seenCapLabels = new Set();
+      const cleanCustomCapsules = Array.isArray(rawObj?.customCapsules)
+        ? rawObj.customCapsules.map((c, idx) => ({
+            id: c.id || `cap_${idx}_${Date.now()}`,
+            label: String(c.label || "").trim()
+          })).filter(c => {
+            if (!c.label || deletedCustomCapsuleLabels[c.label] || seenCapLabels.has(c.label)) return false;
+            seenCapLabels.add(c.label);
+            return true;
+          })
+        : [];
+
+      const base = {
+        version: 3,
+        theme: THEMES[rawObj?.theme] ? rawObj.theme : (appState.theme || "bear"),
+        themeUpdatedAt: Number(rawObj?.themeUpdatedAt) || 0,
+        updatedAt: rawObj?.updatedAt || new Date().toISOString(),
+        channelUpdatedAt: Number(rawObj?.channelUpdatedAt) || 0,
+        activeChannel: Number(rawObj?.activeChannel) || 0,
+        garden: {
+          slots: Math.max(25, Number(rawObj?.garden?.slots) || 25),
+          flowers: []
+        },
+        milestones: { ...(rawObj?.milestones || {}) },
+        tasks: { ...(rawObj?.tasks || {}) },
+        hiddenTasks: { ...(rawObj?.hiddenTasks || {}) },
+        customTasks: Array.isArray(rawObj?.customTasks) ? rawObj.customTasks.map((t, idx) => ({
+          id: t.id || `custom_t_${idx}_${Date.now()}`,
+          label: String(t.label || "").trim()
+        })).filter(t => t.label && !deletedCustomTaskIds[t.id]) : [],
+        deletedCustomTaskIds,
+        customCapsules: cleanCustomCapsules,
+        deletedCustomCapsuleLabels,
+        hiddenCapsules: { ...(rawObj?.hiddenCapsules || {}) },
+        gardenBricks: bricks,
+        dailyBrickDate: todayKey,
+        dailyBrickCount: dailyCount,
+        logsClearedAt,
+        antiAttackLogs: logs,
+        note: typeof rawObj?.note === "string" ? cleanDuplicateNoteBlocks(rawObj.note) : "",
+        noteUpdatedAt: Number(rawObj?.noteUpdatedAt) || 0,
+        noteEntries: Array.isArray(rawObj?.noteEntries) ? rawObj.noteEntries.map((item, idx) => ({
+          id: item.id || `entry_${idx}_${item.createdAt || Date.now()}`,
+          text: String(item.text || ""),
+          time: item.time || "",
+          createdAt: Number(item.createdAt) || (Date.now() - (100 - idx) * 1000)
+        })).filter(x => x.text.trim() && !deletedEntryIds[x.id]) : [],
+        deletedEntryIds,
+        waterLevel: typeof rawObj?.waterLevel === "number" ? Math.min(100, Math.max(0, rawObj.waterLevel)) : 20,
+        waterUpdatedAt: Number(rawObj?.waterUpdatedAt) || 0,
+        stampHistory: Array.isArray(rawObj?.stampHistory) ? [...rawObj.stampHistory] : [],
+        stampCount: Number(rawObj?.stampCount) || 0
+      };
+
+      const rawFlowers = Array.isArray(rawObj?.garden?.flowers) ? rawObj.garden.flowers : [];
+      base.garden.flowers = rawFlowers.map((f, i) => normalizeFlower(f, i));
+      base.garden.slots = Math.max(base.garden.slots, Math.ceil((base.garden.flowers.length + 1) / 5) * 5);
+
+      if (base.stampHistory.length === 0 && base.stampCount > 0) {
+        for (let i = 0; i < base.stampCount; i++) {
+          base.stampHistory.push(`legacy_stamp_${i}`);
+        }
+      }
+      base.stampCount = Math.max(base.stampCount, base.stampHistory.length);
+      return base;
+    }
+
+    function mergeStates(localRaw, incomingRaw) {
+      const a = normalizeState(localRaw);
+      const b = normalizeState(incomingRaw);
+
+      const mergedDeletedEntryIds = { ...a.deletedEntryIds, ...b.deletedEntryIds };
+      const mergedDeletedCustomTaskIds = { ...a.deletedCustomTaskIds, ...b.deletedCustomTaskIds };
+      const mergedDeletedCustomCapsuleLabels = { ...a.deletedCustomCapsuleLabels, ...b.deletedCustomCapsuleLabels };
+
+      const flowerMap = new Map();
+      a.garden.flowers.forEach(f => flowerMap.set(f.id, f));
+      b.garden.flowers.forEach(f => {
+        if (!flowerMap.has(f.id)) {
+          flowerMap.set(f.id, f);
+        }
+      });
+      const mergedFlowers = Array.from(flowerMap.values()).sort((x, y) => x.createdAt - y.createdAt);
+      const mergedSlots = Math.max(
+        a.garden.slots,
+        b.garden.slots,
+        Math.ceil((mergedFlowers.length + 1) / 5) * 5
+      );
+
+      const noteA = cleanDuplicateNoteBlocks(a.note.trim());
+      const noteB = cleanDuplicateNoteBlocks(b.note.trim());
+      let mergedNote = noteA;
+      if (a.noteUpdatedAt > 0 && a.noteUpdatedAt >= (b.noteUpdatedAt || 0)) {
+        mergedNote = noteA;
+      } else if ((b.noteUpdatedAt || 0) > a.noteUpdatedAt) {
+        mergedNote = noteB;
+      } else if (!noteA) {
+        mergedNote = noteB;
+      } else if (!noteB || noteA === noteB) {
+        mergedNote = noteA;
+      } else if (noteA.includes(noteB)) {
+        mergedNote = noteA;
+      } else if (noteB.includes(noteA)) {
+        mergedNote = noteB;
+      } else {
+        mergedNote = cleanDuplicateNoteBlocks(`${noteA}\n\n——— 合并补充 ———\n${noteB}`);
+      }
+
+      const stampSet = new Set([...a.stampHistory, ...b.stampHistory]);
+      const mergedStampHistory = Array.from(stampSet);
+      const mergedStampCount = Math.max(a.stampCount, b.stampCount, mergedStampHistory.length);
+
+      const mergedMilestones = { ...a.milestones };
+      Object.keys(b.milestones).forEach(k => {
+        if (b.milestones[k]) mergedMilestones[k] = true;
+      });
+      const mergedTasks = { ...a.tasks };
+      Object.keys(b.tasks).forEach(k => {
+        if (b.tasks[k]) mergedTasks[k] = true;
+      });
+      const mergedHiddenTasks = { ...a.hiddenTasks };
+      Object.keys(b.hiddenTasks).forEach(k => {
+        if (b.hiddenTasks[k]) mergedHiddenTasks[k] = true;
+      });
+
+      const customTaskMap = new Map();
+      a.customTasks.forEach(t => {
+        if (!mergedDeletedCustomTaskIds[t.id] && !mergedHiddenTasks[t.id]) customTaskMap.set(t.id, t);
+      });
+      b.customTasks.forEach(t => {
+        if (!mergedDeletedCustomTaskIds[t.id] && !mergedHiddenTasks[t.id] && !customTaskMap.has(t.id)) {
+          customTaskMap.set(t.id, t);
+        }
+      });
+      const mergedCustomTasks = Array.from(customTaskMap.values());
+
+      const customCapsuleMap = new Map();
+      a.customCapsules.forEach(c => {
+        if (!mergedDeletedCustomCapsuleLabels[c.label]) customCapsuleMap.set(c.label, c);
+      });
+      b.customCapsules.forEach(c => {
+        if (!mergedDeletedCustomCapsuleLabels[c.label] && !customCapsuleMap.has(c.label)) {
+          customCapsuleMap.set(c.label, c);
+        }
+      });
+      const mergedCustomCapsules = Array.from(customCapsuleMap.values());
+
+      const mergedHiddenCapsules = { ...a.hiddenCapsules };
+      Object.keys(b.hiddenCapsules || {}).forEach(k => {
+        if (b.hiddenCapsules[k]) mergedHiddenCapsules[k] = true;
+      });
+
+      const brickMap = new Map();
+      a.gardenBricks.forEach(br => brickMap.set(br.id, br));
+      b.gardenBricks.forEach(br => { if (!brickMap.has(br.id)) brickMap.set(br.id, br); });
+      const mergedBricks = Array.from(brickMap.values()).sort((x, y) => x.createdAt - y.createdAt);
+
+      const todayKey = getLocalTodayKey();
+      const aTodayCount = a.dailyBrickDate === todayKey ? (Number(a.dailyBrickCount) || 0) : 0;
+      const bTodayCount = b.dailyBrickDate === todayKey ? (Number(b.dailyBrickCount) || 0) : 0;
+      const mergedDailyBrickCount = Math.max(aTodayCount, bTodayCount);
+      const mergedLogsClearedAt = Math.max(Number(a.logsClearedAt) || 0, Number(b.logsClearedAt) || 0);
+
+      const logMap = new Map();
+      if (a.dailyBrickDate === todayKey && Array.isArray(a.antiAttackLogs)) {
+        a.antiAttackLogs.forEach(l => {
+          if ((Number(l.createdAt) || 0) > mergedLogsClearedAt) logMap.set(l.id, l);
+        });
+      }
+      if (b.dailyBrickDate === todayKey && Array.isArray(b.antiAttackLogs)) {
+        b.antiAttackLogs.forEach(l => {
+          if ((Number(l.createdAt) || 0) > mergedLogsClearedAt && !logMap.has(l.id)) logMap.set(l.id, l);
+        });
+      }
+      const mergedAntiAttackLogs = Array.from(logMap.values()).sort((x, y) => x.createdAt - y.createdAt);
+
+      const useBChannel = b.channelUpdatedAt >= a.channelUpdatedAt && b.channelUpdatedAt > 0;
+      const useBTheme = b.themeUpdatedAt >= a.themeUpdatedAt && b.themeUpdatedAt > 0;
+
+      const entryMap = new Map();
+      a.noteEntries.forEach(e => {
+        if (!mergedDeletedEntryIds[e.id]) entryMap.set(e.id, e);
+      });
+      b.noteEntries.forEach(e => {
+        if (!mergedDeletedEntryIds[e.id] && !entryMap.has(e.id)) entryMap.set(e.id, e);
+      });
+      const mergedEntries = Array.from(entryMap.values()).sort((x, y) => y.createdAt - x.createdAt);
+
+      // 水缸水位严格按时间戳取最新状态，这样点水缸清空归 0% 后，同步绝不会被旧文件拉回 100%！
+      const waterA = Math.min(100, Math.max(0, Number(a.waterLevel ?? 0)));
+      const waterB = Math.min(100, Math.max(0, Number(b.waterLevel ?? 0)));
+      let mergedWaterLevel = waterA;
+      if (a.waterUpdatedAt > 0 && a.waterUpdatedAt >= (b.waterUpdatedAt || 0)) {
+        mergedWaterLevel = waterA;
+      } else if ((b.waterUpdatedAt || 0) > a.waterUpdatedAt) {
+        mergedWaterLevel = waterB;
+      } else {
+        mergedWaterLevel = Math.max(waterA, waterB);
+      }
+
+      return {
+        version: 3,
+        theme: useBTheme ? b.theme : (a.theme || b.theme || "bear"),
+        themeUpdatedAt: Math.max(a.themeUpdatedAt, b.themeUpdatedAt),
+        updatedAt: new Date().toISOString(),
+        channelUpdatedAt: Math.max(a.channelUpdatedAt, b.channelUpdatedAt),
+        activeChannel: useBChannel ? b.activeChannel : a.activeChannel,
+        garden: {
+          slots: mergedSlots,
+          flowers: mergedFlowers
+        },
+        milestones: mergedMilestones,
+        tasks: mergedTasks,
+        hiddenTasks: mergedHiddenTasks,
+        customTasks: mergedCustomTasks,
+        deletedCustomTaskIds: mergedDeletedCustomTaskIds,
+        customCapsules: mergedCustomCapsules,
+        deletedCustomCapsuleLabels: mergedDeletedCustomCapsuleLabels,
+        hiddenCapsules: mergedHiddenCapsules,
+        gardenBricks: mergedBricks,
+        dailyBrickDate: todayKey,
+        dailyBrickCount: mergedDailyBrickCount,
+        logsClearedAt: mergedLogsClearedAt,
+        antiAttackLogs: mergedAntiAttackLogs,
+        note: mergedNote,
+        noteUpdatedAt: Math.max(a.noteUpdatedAt || 0, b.noteUpdatedAt || 0),
+        noteEntries: mergedEntries,
+        deletedEntryIds: mergedDeletedEntryIds,
+        waterLevel: mergedWaterLevel,
+        waterUpdatedAt: Math.max(a.waterUpdatedAt || 0, b.waterUpdatedAt || 0),
+        stampHistory: mergedStampHistory,
+        stampCount: mergedStampCount
+      };
+    }
+
+    function ensureDailyRollover() {
+      const todayKey = getLocalTodayKey();
+      if (appState.dailyBrickDate !== todayKey) {
+        appState.dailyBrickDate = todayKey;
+        appState.dailyBrickCount = 0;
+        appState.antiAttackLogs = [];
+        appState.hiddenTasks = {};
+        MICRO_TASKS.forEach(t => { delete appState.tasks[t.id]; });
+        saveStateAndAutoSync(false);
+        renderAntiSelfAttackPanel();
+        renderMicroTasks();
+      }
+    }
+
+    function loadStateFromLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kawaii_survival_journal_master_v2");
+        if (raw) {
+          appState = normalizeState(JSON.parse(raw));
+        } else {
+          appState = normalizeState(appState);
+        }
+      } catch (e) {
+        console.warn("读取本地缓存失败，使用默认初始手账", e);
+        appState = normalizeState(appState);
+      }
+    }
+
+    function persistToBrowserOnly() {
+      appState.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("保存本地缓存失败", e);
+      }
+    }
+
+    function updateSyncFeedback(msg, isSuccess = false) {
+      const topEl = document.getElementById("syncFeedbackText");
+      if (topEl) topEl.textContent = msg;
+    }
+
+    loadStateFromLocal();
+
+    // ==================== 1. File System Access API + IndexedDB 自动直连 ====================
+    let boundFileHandle = null;
+    let autoWriteTimer = null;
+    let isTypingNote = false;
+    let typingIdleTimer = null;
+
+    function openHandleDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("当前浏览器不支持 IndexedDB"));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveHandleToIDB(handle) {
+      try {
+        const db = await openHandleDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(handle, HANDLE_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn("缓存文件句柄失败", e);
+      }
+    }
+
+    async function loadHandleFromIDB() {
+      try {
+        const db = await openHandleDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(HANDLE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateBindBadge(status, fileName = "") {
+      const badge = document.getElementById("fileBindBadge");
+      const reconnectBtn = document.getElementById("reconnectFileBtn");
+      if (!badge) return;
+      if (status === "connected") {
+        badge.textContent = `🟢 已绑定自动保存（${fileName || "survival_journal_backup.json"}）`;
+        badge.className = "text-[11px] font-bold bg-[#DCF5EC] border border-[#2D5A50] rounded-full px-2.5 py-0.5 text-[#1E7E6C]";
+        if (reconnectBtn) reconnectBtn.classList.add("hidden");
+      } else if (status === "prompt") {
+        badge.textContent = `🟡 已记住文件（${fileName || "survival_journal_backup.json"}）`;
+        badge.className = "text-[11px] font-bold bg-[#F3E8FF] border border-[#2D5A50] rounded-full px-2.5 py-0.5 text-[#244740]";
+        if (reconnectBtn) reconnectBtn.classList.remove("hidden");
+      } else {
+        badge.textContent = "⚪ 本地自动保存中";
+        badge.className = "text-[11px] font-bold bg-white/95 border border-[#2D5A50] rounded-full px-2.5 py-0.5 text-[#244740]";
+        if (reconnectBtn) reconnectBtn.classList.add("hidden");
+      }
+    }
+
+    async function ensureWritePermission(handle, requestIfNeeded = false) {
+      if (!handle) return false;
+      const opts = { mode: "readwrite" };
+      if ((await handle.queryPermission(opts)) === "granted") return true;
+      if (requestIfNeeded && (await handle.requestPermission(opts)) === "granted") return true;
+      return false;
+    }
+
+    async function syncWithBoundFile(requestPermissionIfNeeded = false, showConfetti = false) {
+      if (!boundFileHandle) return false;
+      try {
+        const permitted = await ensureWritePermission(boundFileHandle, requestPermissionIfNeeded);
+        if (!permitted) {
+          updateBindBadge("prompt", boundFileHandle.name);
+          updateSyncFeedback(`🟡 浏览器重启/刷新后需要确认一次文件权限：请点「🔄 恢复自动连接」即可继续自动保存！`);
+          return false;
+        }
+
+        updateBindBadge("connected", boundFileHandle.name);
+
+        if (!isTypingNote && document.activeElement !== document.getElementById("scratchpadInput")) {
+          const file = await boundFileHandle.getFile();
+          const text = await file.text();
+          if (text && text.trim()) {
+            try {
+              const diskData = JSON.parse(text);
+              appState = mergeStates(appState, diskData);
+            } catch (parseErr) {
+              console.warn("磁盘文件为空或非标准JSON，将用当前手账覆盖初始化", parseErr);
+            }
+          }
+          persistToBrowserOnly();
+          refreshAllUI();
+        } else {
+          persistToBrowserOnly();
+        }
+
+        const writable = await boundFileHandle.createWritable();
+        await writable.write(JSON.stringify(appState, null, 2));
+        await writable.close();
+
+        updateSyncFeedback(
+          `✅ 已自动合并并保存到【${boundFileHandle.name}】（共 ${appState.garden.flowers.length} 朵小花、花圃共 ${appState.gardenBricks.length} 块小砖，绝无覆盖丢失）！`,
+          true
+        );
+        if (showConfetti) launchConfetti();
+        return true;
+      } catch (err) {
+        updateSyncFeedback(`⚠️ 自动写入受阻：${err.message}（可先用旁边「💾 导出存档 (.json)」兜底）`);
+        return false;
+      }
+    }
+
+    function saveStateAndAutoSync(immediate = false) {
+      persistToBrowserOnly();
+      if (typeof scheduleEncryptedCloudPush === "function") {
+        scheduleEncryptedCloudPush(immediate);
+      }
+      if (!boundFileHandle) return;
+      clearTimeout(autoWriteTimer);
+      if (immediate) {
+        syncWithBoundFile(false, false);
+      } else {
+        autoWriteTimer = setTimeout(() => {
+          syncWithBoundFile(false, false);
+        }, 500);
+      }
+    }
+
+    // ==================== 1B. 开机暗号门锁 + Web Crypto AES-GCM 端到端加密云同步 ====================
+    const PASSCODE_LOCAL_KEY = "kawaii_journal_saved_passcode_v1";
+    const CLOUD_NTFY_BASE = "https://ntfy.sh";
+    const CLOUD_NTFY_BACKUP = "https://ntfy.sh";
+
+    let activePasscode = "";
+    let activeCryptoKey = null;
+    let activeCloudSlotId = "";
+    let activeCloudSlotBackupId = "";
+    let cloudPushTimer = null;
+    let cloudPollTimer = null;
+    let isCloudSyncing = false;
+    let pendingCloudPush = false;
+
+    function updateCloudBadge(text, ok = true) {
+      const el = document.getElementById("cloudSyncBadge");
+      if (!el) return;
+      el.textContent = text;
+      el.className = ok
+        ? "text-[11px] font-bold bg-[#DCF5EC] border border-[#2D5A50] rounded-full px-2.5 py-0.5 text-[#1E7E6C]"
+        : "text-[11px] font-bold bg-white border border-[var(--border-main)] rounded-full px-2.5 py-0.5 text-[var(--ink-main)]";
+    }
+
+    function bufToBase64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToBuf(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function derivePasscodeVault(passcode) {
+      const enc = new TextEncoder();
+      const rawBytes = enc.encode("kawaii_survival_safe_v1::" + passcode.trim());
+      const hashBuf = await crypto.subtle.digest("SHA-256", rawBytes);
+      const hashHex = Array.from(new Uint8Array(hashBuf))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passcode.trim()),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: enc.encode("glasgow_safe_house_salt_2026"),
+          iterations: 60000,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+
+      return {
+        slotId: "ksj_e2ee_a_" + hashHex.slice(0, 32),
+        backupSlotId: "ksj_e2ee_b_" + hashHex.slice(32, 64),
+        aesKey
+      };
+    }
+
+    async function encryptStatePayload(stateObj) {
+      if (!activeCryptoKey) return null;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(JSON.stringify(stateObj));
+      const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, activeCryptoKey, encoded);
+      return JSON.stringify({
+        v: 1,
+        iv: bufToBase64(iv.buffer),
+        ct: bufToBase64(cipherBuf),
+        ts: Date.now()
+      });
+    }
+
+    async function decryptStatePayload(rawStr) {
+      if (!activeCryptoKey || !rawStr) return null;
+      const pkg = JSON.parse(rawStr);
+      if (!pkg || !pkg.iv || !pkg.ct) return null;
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: new Uint8Array(base64ToBuf(pkg.iv)) },
+        activeCryptoKey,
+        base64ToBuf(pkg.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    async function fetchLatestFromNtfyChannel(channelId) {
+      try {
+        const res = await fetch(`${CLOUD_NTFY_BASE}/${channelId}/json?poll=1&since=72h&_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        const text = await res.text();
+        if (!text || !text.trim()) return null;
+        const lines = text.trim().split("\n");
+        let latestDecrypted = null;
+        for (let i = lines.length - 1; i >= 0; i--) {
+          try {
+            const wrap = JSON.parse(lines[i]);
+            if (wrap && wrap.message) {
+              const dec = await decryptStatePayload(wrap.message);
+              if (dec) {
+                latestDecrypted = dec;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+        return latestDecrypted;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function pullAndMergeFromEncryptedCloud(silent = true) {
+      if (!activeCryptoKey || !activeCloudSlotId) return false;
+      try {
+        const [stateA, stateB] = await Promise.all([
+          fetchLatestFromNtfyChannel(activeCloudSlotId),
+          fetchLatestFromNtfyChannel(activeCloudSlotBackupId)
+        ]);
+
+        let mergedAny = false;
+        if (stateA) {
+          appState = mergeStates(appState, stateA);
+          mergedAny = true;
+        }
+        if (stateB) {
+          appState = mergeStates(appState, stateB);
+          mergedAny = true;
+        }
+
+        const now = new Date();
+        const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+        if (mergedAny) {
+          persistToBrowserOnly();
+          refreshAllUI();
+          updateCloudBadge(`☁️ 已加密云同步 (${hm})`, true);
+          if (!silent) {
+            updateSyncFeedback(`✅ 已从加密云端无损合并！当前共有 ${appState.garden.flowers.length} 朵小花、${appState.gardenBricks.length} 块小砖～`, true);
+          }
+          return true;
+        } else {
+          updateCloudBadge(`☁️ 加密云已就绪 (${hm})`, true);
+          if (!silent) {
+            updateSyncFeedback(`☁️ 已检查双路云端（未发现更新的快照，已将当前 ${appState.garden.flowers.length} 朵小花推送上云）`, true);
+          }
+          return false;
+        }
+      } catch (err) {
+        updateCloudBadge("⚠️ 云端连接异常（本地已保存）", false);
+        if (!silent) {
+          updateSyncFeedback(`⚠️ 云端拉取受阻：${err.message}`);
+        }
+        return false;
+      }
+    }
+
+    async function pushToEncryptedCloud(showToastMsg = false) {
+      if (!activeCryptoKey || !activeCloudSlotId) return;
+      if (isCloudSyncing) {
+        pendingCloudPush = true;
+        return;
+      }
+      isCloudSyncing = true;
+      pendingCloudPush = false;
+      try {
+        persistToBrowserOnly();
+        const cipherPkg = await encryptStatePayload(appState);
+        if (!cipherPkg) return;
+
+        // 双频道并发写入（使用无预检 text/plain），彻底避免 404 死桶
+        const p1 = fetch(`${CLOUD_NTFY_BASE}/${activeCloudSlotId}`, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: cipherPkg
+        }).then(r => r.ok).catch(() => false);
+
+        const p2 = fetch(`${CLOUD_NTFY_BACKUP}/${activeCloudSlotBackupId}`, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: cipherPkg
+        }).then(r => r.ok).catch(() => false);
+
+        const [ok1, ok2] = await Promise.all([p1, p2]);
+        const now = new Date();
+        const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+        if (ok1 || ok2) {
+          updateCloudBadge(`☁️ 已加密云同步 (${hm})`, true);
+          if (showToastMsg) {
+            updateSyncFeedback(`☁️ 已成功加密上传（${hm} · 共 ${appState.garden.flowers.length} 朵小花）！另一台电脑输入同一暗号点「立即云同步」即刻同步！`, true);
+          }
+        } else {
+          updateCloudBadge("⚠️ 云同步上传受阻", false);
+          if (showToastMsg) {
+            updateSyncFeedback("⚠️ 当前网络拦截了云端上传（可用旁边「💾 导出存档」或「📋 同步口令」兜底）");
+          }
+        }
+      } finally {
+        isCloudSyncing = false;
+        if (pendingCloudPush) {
+          pendingCloudPush = false;
+          setTimeout(() => pushToEncryptedCloud(false), 600);
+        }
+      }
+    }
+
+    function scheduleEncryptedCloudPush(immediate = false) {
+      if (!activeCryptoKey) return;
+      clearTimeout(cloudPushTimer);
+      if (immediate) {
+        pushToEncryptedCloud(false);
+      } else {
+        cloudPushTimer = setTimeout(() => pushToEncryptedCloud(false), 800);
+      }
+    }
+
+    async function unlockWithPasscode(passcode, rememberOnDevice = true) {
+      const cleanCode = String(passcode || "").trim();
+      const errEl = document.getElementById("lockErrorHint");
+      if (cleanCode.length < 3) {
+        if (errEl) {
+          errEl.textContent = "⚠️ 暗号太短啦，请输入至少 3 个字符作为你的专属安全屋暗号～";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (errEl) errEl.classList.add("hidden");
+
+      const unlockBtn = document.getElementById("unlockJournalBtn");
+      if (unlockBtn) unlockBtn.textContent = "⏳ 正在生成加密钥匙并同步云端...";
+
+      try {
+        const vault = await derivePasscodeVault(cleanCode);
+        activePasscode = cleanCode;
+        activeCryptoKey = vault.aesKey;
+        activeCloudSlotId = vault.slotId;
+        activeCloudSlotBackupId = vault.backupSlotId;
+
+        if (rememberOnDevice) {
+          try { localStorage.setItem(PASSCODE_LOCAL_KEY, cleanCode); } catch (e) {}
+        } else {
+          try { localStorage.removeItem(PASSCODE_LOCAL_KEY); } catch (e) {}
+        }
+
+        document.getElementById("passcodeLockOverlay")?.classList.add("hidden");
+        updateCloudBadge("☁️ 正在同步加密云端...", true);
+
+        await pullAndMergeFromEncryptedCloud(true);
+        await pushToEncryptedCloud(false);
+
+        clearInterval(cloudPollTimer);
+        cloudPollTimer = setInterval(() => {
+          if (!document.hidden && !isTypingNote) {
+            pullAndMergeFromEncryptedCloud(true);
+          }
+        }, 12000);
+      } catch (e) {
+        if (errEl) {
+          errEl.textContent = "⚠️ 解锁初始化遇到小问题：" + e.message;
+          errEl.classList.remove("hidden");
+        }
+      } finally {
+        if (unlockBtn) unlockBtn.textContent = "✨ 解锁安全屋并同步云端";
+      }
+    }
+
+    document.getElementById("unlockJournalBtn")?.addEventListener("click", () => {
+      const val = document.getElementById("passcodeInput")?.value || "";
+      const rem = Boolean(document.getElementById("rememberPasscodeCheck")?.checked);
+      unlockWithPasscode(val, rem);
+    });
+
+    document.getElementById("passcodeInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const val = document.getElementById("passcodeInput")?.value || "";
+        const rem = Boolean(document.getElementById("rememberPasscodeCheck")?.checked);
+        unlockWithPasscode(val, rem);
+      }
+    });
+
+    document.getElementById("offlineGuestBtn")?.addEventListener("click", () => {
+      document.getElementById("passcodeLockOverlay")?.classList.add("hidden");
+      updateCloudBadge("⚪ 未设暗号（仅本地）", false);
+    });
+
+    document.getElementById("manualCloudSyncBtn")?.addEventListener("click", async () => {
+      if (!activeCryptoKey) {
+        document.getElementById("passcodeLockOverlay")?.classList.remove("hidden");
+        return;
+      }
+      updateSyncFeedback("☁️ 正在与加密云端双向合并...");
+      await pullAndMergeFromEncryptedCloud(true);
+      await pushToEncryptedCloud(true);
+      launchConfetti();
+    });
+
+    document.getElementById("lockNowBtn")?.addEventListener("click", () => {
+      activePasscode = "";
+      activeCryptoKey = null;
+      activeCloudSlotId = "";
+      clearInterval(cloudPollTimer);
+      try { localStorage.removeItem(PASSCODE_LOCAL_KEY); } catch (e) {}
+      const inp = document.getElementById("passcodeInput");
+      if (inp) inp.value = "";
+      updateCloudBadge("🔒 已锁定", false);
+      document.getElementById("passcodeLockOverlay")?.classList.remove("hidden");
+      inp?.focus();
+    });
+
+    async function bindLocalSyncFile() {
+      if (!window.showOpenFilePicker && !window.showSaveFilePicker) {
+        updateSyncFeedback("⚠️ 当前浏览器不支持文件直连（如 Safari 或部分受限环境），请直接用下方「💾 导出存档」和「📂 导入恢复」按钮，同样支持零丢失合并！");
+        return;
+      }
+      try {
+        let handle = null;
+        if (window.showOpenFilePicker) {
+          const [picked] = await window.showOpenFilePicker({
+            multiple: false,
+            types: [
+              {
+                description: "手账 JSON 存档文件",
+                accept: { "application/json": [".json"] }
+              }
+            ]
+          });
+          handle = picked;
+        } else {
+          handle = await window.showSaveFilePicker({
+            suggestedName: "survival_journal_backup.json",
+            types: [
+              {
+                description: "手账 JSON 存档文件",
+                accept: { "application/json": [".json"] }
+              }
+            ]
+          });
+        }
+        if (!handle) return;
+        boundFileHandle = handle;
+        await saveHandleToIDB(handle);
+        await syncWithBoundFile(true, true);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        updateSyncFeedback(`⚠️ 绑定取消或受限：${err.message}`);
+      }
+    }
+
+    async function reconnectBoundFile() {
+      if (!boundFileHandle) {
+        boundFileHandle = await loadHandleFromIDB();
+      }
+      if (!boundFileHandle) {
+        await bindLocalSyncFile();
+        return;
+      }
+      await syncWithBoundFile(true, true);
+    }
+
+    // ==================== 2. 传统 .json 导出/导入（内置零丢失并集合并） & 口令 ====================
+    function exportLocalJson() {
+      persistToBrowserOnly();
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "survival_journal_backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      updateSyncFeedback(`💾 已导出 survival_journal_backup.json（共 ${appState.garden.flowers.length} 朵小花、花圃共 ${appState.gardenBricks.length} 块小砖），放进 OneDrive 同步盘即可！`, true);
+    }
+
+    const importFileInput = document.getElementById("importFileInput");
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          appState = mergeStates(appState, parsed);
+          saveStateAndAutoSync(true);
+          refreshAllUI();
+          updateSyncFeedback(`✅ 已无损合并【${file.name}】！当前花园共有 ${appState.garden.flowers.length} 朵小花、花圃共 ${appState.gardenBricks.length} 块小砖，一朵都没丢！`, true);
+          launchConfetti();
+        } catch (err) {
+          updateSyncFeedback(`⚠️ 读取备份文件失败：${err.message}`);
+        } finally {
+          importFileInput.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    function copyTextSafely(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      temp.remove();
+      return ok;
+    }
+
+    document.querySelectorAll("[data-action='bind-local-file']").forEach(btn => {
+      btn.addEventListener("click", bindLocalSyncFile);
+    });
+    document.querySelectorAll("[data-action='reconnect-local-file']").forEach(btn => {
+      btn.addEventListener("click", reconnectBoundFile);
+    });
+    document.querySelectorAll("[data-action='local-export']").forEach(btn => {
+      btn.addEventListener("click", exportLocalJson);
+    });
+    document.querySelectorAll("[data-action='local-import']").forEach(btn => {
+      btn.addEventListener("click", () => importFileInput.click());
+    });
+    document.querySelectorAll("[data-action='toggle-token-drawer']").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("tokenSyncDrawer").classList.toggle("hidden");
+      });
+    });
+
+    document.getElementById("copyTokenBtn").addEventListener("click", () => {
+      persistToBrowserOnly();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
+      const ta = document.getElementById("syncTokenTextarea");
+      ta.value = encoded;
+      copyTextSafely(encoded);
+      updateSyncFeedback("📋 已生成并复制同步口令！去另一台设备粘贴即可无损合并。", true);
+    });
+
+    document.getElementById("applyTokenBtn").addEventListener("click", () => {
+      const raw = document.getElementById("syncTokenTextarea").value.trim();
+      if (!raw) {
+        updateSyncFeedback("⚠️ 请先在文本框粘贴同步口令再点合并还原哦～");
+        return;
+      }
+      try {
+        const decoded = decodeURIComponent(escape(atob(raw)));
+        const parsed = JSON.parse(decoded);
+        appState = mergeStates(appState, parsed);
+        saveStateAndAutoSync(true);
+        refreshAllUI();
+        updateSyncFeedback(`✅ 已从同步口令无损合并！当前共有 ${appState.garden.flowers.length} 朵小花！`, true);
+        launchConfetti();
+      } catch (err) {
+        updateSyncFeedback("⚠️ 同步口令格式无法识别，请确认是否完整复制了整段字符。");
+      }
+    });
+
+    // ==================== 3. 四频道神经系统处方签 ====================
+    const CHANNELS = [
+      {
+        title: "🫧 频道 A 处方：深海休眠保护模式（今天不准自责）",
+        color: "#C94A7C",
+        body: "现在脑子转不动、不想接任何电话、看到文档就想关掉，是神经系统在拉保护闸。<strong>在工位坐着不等于没努力，活着熬过低谷本身就是进度。</strong> 今天只允许做零脑力小事，或者直接去喝热水歇着！",
+        step: "✨ 推荐微动作：只打开论文文档看一眼标题，看完就允许关掉！"
+      },
+      {
+        title: "🌊 频道 B 处方：停止潮汐对账（你不是消极怠工）",
+        color: "#7C4DFF",
+        body: "你讨厌的不是干活，而是<strong>“心里想动、脑子在算账、手却表示老子不干”</strong>的撕裂感。执行功能电量全耗在自我审判上了，现在立刻按“一键闭嘴大脑会计师”，不逼手立刻写长文。",
+        step: "✨ 推荐微动作：用语音随便碎碎念两句论文想法，转成文字扔进便利贴！"
+      },
+      {
+        title: "🧚‍♀️ 频道 C 处方：“有用式坑”珍珠着陆缓冲垫",
+        color: "#1E7E6C",
+        body: "连肝十小时搭网站模型、整理工具，是你的意义驱动大脑在找掌控感和真实反馈，<strong>不是在搞破坏！</strong> 高专注抽离后的自我反思只是切换摩擦，先喝口水让大脑降落。",
+        step: "✨ 推荐微动作：夸自己一句“行动力真强”，然后闭眼靠在椅背上歇 5 分钟！"
+      },
+      {
+        title: "🌟 频道 D 处方：星夜 / 周五萤火顺风收割模式",
+        color: "#1D6FA5",
+        body: "捕捉到一点点安静窗口或周五死线微光啦！不用从头重写整章，直接从你现成的文献弹药库里抽两块拼起来，跑一个 10 分钟微启动种朵小花就见好就收。",
+        step: "✨ 推荐微动作：开启下方 10 分钟沙漏计时器，只顺通一个段落的过渡句！"
+      }
+    ];
+
+    const channelBtns = document.querySelectorAll(".channel-btn");
+    function selectChannel(idx, shouldSave = true) {
+      const safeIdx = CHANNELS[idx] ? idx : 0;
+      const item = CHANNELS[safeIdx];
+      document.getElementById("rxTitle").textContent = item.title;
+      document.getElementById("rxTitle").style.color = item.color;
+      document.getElementById("rxBody").innerHTML = item.body;
+      document.getElementById("rxMicroStep").textContent = item.step;
+      channelBtns.forEach((b, i) => {
+        if (i === safeIdx) {
+          b.style.transform = "translate(2px, 2px)";
+          b.style.boxShadow = "1px 1px 0px #2D5A50";
+        } else {
+          b.style.transform = "";
+          b.style.boxShadow = "";
+        }
+      });
+      if (shouldSave) {
+        appState.activeChannel = safeIdx;
+        appState.channelUpdatedAt = Date.now();
+        saveStateAndAutoSync(false);
+      }
+    }
+
+    channelBtns.forEach(btn => {
+      btn.addEventListener("click", () => selectChannel(Number(btn.dataset.channel), true));
+    });
+
+    // ==================== 4. 5/10/15分钟微启动计时器 + 星海森林小花种植园（防后台降频精准计时） ====================
+    const FLOWER_SPECIES = [
+      { emoji: "🪷", name: "星海人鱼莲" },
+      { emoji: "🌸", name: "珊瑚珠樱花" },
+      { emoji: "🪻", name: "极光风信子" },
+      { emoji: "🍀", name: "森林四叶草" },
+      { emoji: "🌿", name: "迷雾小蕨叶" },
+      { emoji: "🌷", name: "珍珠郁金香" },
+      { emoji: "🌼", name: "月光小雏菊" },
+      { emoji: "🌺", name: "深海扶桑花" },
+      { emoji: "🍄", name: "星尘小蘑菇" }
+    ];
+
+    const TIMER_STATE_KEY = "kawaii_journal_active_timer_v1";
+    let selectedMins = 10;
+    let timeLeft = 600;
+    let timerEndTimestamp = null;
+    let timerId = null;
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerSubtitle = document.getElementById("timerSubtitle");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+
+    function persistTimerState() {
+      try {
+        if (timerEndTimestamp && timerEndTimestamp > Date.now()) {
+          localStorage.setItem(TIMER_STATE_KEY, JSON.stringify({
+            selectedMins,
+            timerEndTimestamp
+          }));
+        } else {
+          localStorage.removeItem(TIMER_STATE_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function renderTimer() {
+      const safeSec = Math.max(0, timeLeft);
+      const m = String(Math.floor(safeSec / 60)).padStart(2, "0");
+      const s = String(safeSec % 60).padStart(2, "0");
+      const formatted = `${m}:${s}`;
+      timerDisplay.textContent = formatted;
+      if (timerEndTimestamp) {
+        document.title = `⏱️ ${formatted} 种花倒计时 · 小脑瓜生存手账`;
+      } else {
+        document.title = "小脑瓜生存手账 · 格拉斯哥安全屋限定版 🐻✨";
+      }
+    }
+
+    function syncTimerFromWallClock() {
+      if (!timerEndTimestamp) return;
+      const remaining = Math.ceil((timerEndTimestamp - Date.now()) / 1000);
+      if (remaining <= 0) {
+        clearInterval(timerId);
+        timerId = null;
+        timerEndTimestamp = null;
+        persistTimerState();
+        timeLeft = 0;
+        renderTimer();
+        timerToggleBtn.textContent = "▶ 再种一朵";
+        plantOneFlower(`${selectedMins}分钟计时完成`, selectedMins);
+        timeLeft = selectedMins * 60;
+        renderTimer();
+      } else {
+        timeLeft = remaining;
+        renderTimer();
+      }
+    }
+
+    function restoreRunningTimerIfAny() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(TIMER_STATE_KEY) || "null");
+        if (!saved || !saved.timerEndTimestamp) return;
+        selectedMins = Number(saved.selectedMins) || 10;
+        if (saved.timerEndTimestamp <= Date.now()) {
+          localStorage.removeItem(TIMER_STATE_KEY);
+          plantOneFlower(`${selectedMins}分钟后台计时完成`, selectedMins);
+          timeLeft = selectedMins * 60;
+          renderTimer();
+        } else {
+          timerEndTimestamp = saved.timerEndTimestamp;
+          timerToggleBtn.textContent = "⏸ 暂停喘口气";
+          syncTimerFromWallClock();
+          timerId = setInterval(syncTimerFromWallClock, 250);
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        ensureDailyRollover();
+        if (timerEndTimestamp) syncTimerFromWallClock();
+      }
+    });
+    window.addEventListener("focus", () => {
+      ensureDailyRollover();
+      if (timerEndTimestamp) syncTimerFromWallClock();
+    });
+    window.addEventListener("pageshow", () => {
+      ensureDailyRollover();
+      if (timerEndTimestamp) syncTimerFromWallClock();
+    });
+
+    setInterval(ensureDailyRollover, 60000);
+
+    function plantOneFlower(sourceLabel, minsEarned = 10) {
+      const pick = FLOWER_SPECIES[Math.floor(Math.random() * FLOWER_SPECIES.length)];
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      if (appState.garden.flowers.length >= appState.garden.slots) {
+        appState.garden.slots += 5;
+      }
+
+      appState.garden.flowers.push({
+        id: makeUniqueId("flower"),
+        emoji: pick.emoji,
+        name: pick.name,
+        time: timeStr,
+        source: sourceLabel,
+        mins: minsEarned,
+        createdAt: Date.now()
+      });
+
+      saveStateAndAutoSync(true);
+      renderGarden(appState.garden.flowers.length - 1);
+      playGentleChime();
+      launchConfetti();
+      document.getElementById("flowerDetailText").textContent = `🎉 刚种下一朵【${pick.name} ${pick.emoji}】（${timeStr} · ${sourceLabel}）！`;
+    }
+
+    function renderGarden(newestIndex = -1) {
+      const grid = document.getElementById("flowerGardenGrid");
+      const badge = document.getElementById("gardenCountBadge");
+      const totalFlowers = appState.garden.flowers.length;
+      const totalMins = appState.garden.flowers.reduce((acc, f) => acc + (Number(f.mins) || 10), 0);
+
+      badge.textContent = `已种下 ${totalFlowers} 朵 · 累计 ${totalMins} 分钟`;
+      grid.innerHTML = "";
+
+      for (let i = 0; i < appState.garden.slots; i++) {
+        const slot = document.createElement("div");
+        const flower = appState.garden.flowers[i];
+        if (flower) {
+          slot.className = "garden-slot planted";
+          slot.title = `${flower.name} · ${flower.time} (${flower.source})`;
+          slot.innerHTML = `
+            <span class="text-2xl sm:text-3xl ${i === newestIndex ? "flower-bloom" : ""}">${flower.emoji}</span>
+            <span class="text-[9px] text-[#4C6E67] mt-0.5 truncate max-w-[90%]">${flower.time.split(" ")[0]}</span>
+          `;
+          slot.addEventListener("click", () => {
+            document.getElementById("flowerDetailText").textContent =
+              `🌷 第 ${i + 1} 朵【${flower.name} ${flower.emoji}】：种于 ${flower.time}（${flower.source} · +${flower.mins || 10} 分钟）`;
+          });
+        } else {
+          slot.className = "garden-slot";
+          slot.innerHTML = `<span class="text-xs text-[#7EA89D]">🌱</span>`;
+        }
+        grid.appendChild(slot);
+      }
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          timerEndTimestamp = null;
+          persistTimerState();
+          timerToggleBtn.textContent = "▶ 开始陪跑";
+        }
+        selectedMins = Number(btn.dataset.mins);
+        timeLeft = selectedMins * 60;
+        renderTimer();
+        timerSubtitle.textContent = selectedMins === 10
+          ? "跑完本轮将自动种下 1 朵星海森林花 🌱✨"
+          : `跑完这 ${selectedMins} 分钟也会奖励 1 朵秘境花 🌱✨`;
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("bg-[#FFDCEB]"));
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.add("bg-white"));
+        btn.classList.remove("bg-white");
+        btn.classList.add("bg-[#FFDCEB]");
+      });
+    });
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerId) {
+        syncTimerFromWallClock();
+        clearInterval(timerId);
+        timerId = null;
+        timerEndTimestamp = null;
+        persistTimerState();
+        renderTimer();
+        timerToggleBtn.textContent = "▶ 继续陪跑";
+        return;
+      }
+      timerToggleBtn.textContent = "⏸ 暂停喘口气";
+      timerEndTimestamp = Date.now() + timeLeft * 1000;
+      persistTimerState();
+      renderTimer();
+      timerId = setInterval(syncTimerFromWallClock, 250);
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      timerId = null;
+      timerEndTimestamp = null;
+      persistTimerState();
+      timeLeft = selectedMins * 60;
+      renderTimer();
+      timerToggleBtn.textContent = "▶ 开始陪跑";
+    });
+
+    document.getElementById("manualPlantBtn").addEventListener("click", () => {
+      plantOneFlower("手动补种10分钟", 10);
+    });
+
+    document.getElementById("expandGardenBtn").addEventListener("click", () => {
+      appState.garden.slots += 5;
+      saveStateAndAutoSync(false);
+      renderGarden();
+      document.getElementById("flowerDetailText").textContent = "🏡 花圃又扩建了一排新土格子，慢慢种不着急～";
+    });
+
+    let clearConfirmPending = false;
+    document.getElementById("clearGardenBtn").addEventListener("click", (e) => {
+      const btn = e.target;
+      if (!clearConfirmPending) {
+        clearConfirmPending = true;
+        btn.textContent = "再点一次确认清空花圃";
+        btn.classList.add("text-[#C94A7C]", "font-bold");
+        setTimeout(() => {
+          clearConfirmPending = false;
+          btn.textContent = "开垦新花圃";
+          btn.classList.remove("text-[#C94A7C]", "font-bold");
+        }, 3500);
+      } else {
+        clearConfirmPending = false;
+        appState.garden = { slots: 25, flowers: [] };
+        saveStateAndAutoSync(true);
+        renderGarden();
+        btn.textContent = "开垦新花圃";
+        btn.classList.remove("text-[#C94A7C]", "font-bold");
+        document.getElementById("flowerDetailText").textContent = "🌱 新林地已翻好土，随时准备种第一朵星海小花！";
+      }
+    });
+
+    // ==================== 4B. 随手捏捏减压小工具箱逻辑（机械青轴 + 泡泡纸 + 慢呼吸） ====================
+    let fidgetClickCount = 0;
+    const FIDGET_PRAISES = [
+      "✨ 咔哒！把紧绷感敲碎了一点点～",
+      "🐾 手指动起来啦，脑子先放假两分钟！",
+      "🧸 哒哒哒！解压能量条 +10！",
+      "🌸 不准对账，只管享受清脆青轴声～",
+      "💫 压力值正在顺着指尖溜走！"
+    ];
+
+    function playKeycapClickSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(760, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.06);
+      } catch (e) {}
+    }
+
+    function playBubblePopSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(320, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.055);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.065);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+      } catch (e) {}
+    }
+
+    function triggerFidgetKeycap() {
+      fidgetClickCount++;
+      playKeycapClickSound();
+      const btn = document.getElementById("fidgetKeycapBtn");
+      const badge = document.getElementById("fidgetClickCountBadge");
+      const praise = document.getElementById("fidgetPraiseText");
+      if (btn) {
+        btn.classList.add("pressed");
+        setTimeout(() => btn.classList.remove("pressed"), 90);
+      }
+      if (badge) badge.textContent = `咔哒 ${fidgetClickCount} 下`;
+      if (praise && fidgetClickCount % 3 === 0) {
+        praise.textContent = FIDGET_PRAISES[Math.floor(Math.random() * FIDGET_PRAISES.length)];
+      }
+    }
+
+    document.getElementById("fidgetKeycapBtn")?.addEventListener("click", triggerFidgetKeycap);
+
+    let bubblePoppedTotal = 0;
+    function renderBubbleWrapSheet() {
+      const grid = document.getElementById("bubbleWrapGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      let poppedInSheet = 0;
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "bubble-dot";
+        dot.ariaLabel = "捏一颗泡泡";
+        dot.addEventListener("click", () => {
+          if (dot.classList.contains("popped")) return;
+          dot.classList.add("popped");
+          poppedInSheet++;
+          bubblePoppedTotal++;
+          playBubblePopSound();
+          const countEl = document.getElementById("bubblePoppedCount");
+          if (countEl) countEl.textContent = bubblePoppedTotal;
+          if (poppedInSheet >= 18) {
+            setTimeout(() => {
+              playGentleChime();
+              renderBubbleWrapSheet();
+            }, 320);
+          }
+        });
+        grid.appendChild(dot);
+      }
+    }
+    renderBubbleWrapSheet();
+    document.getElementById("refillBubblesBtn")?.addEventListener("click", () => {
+      playBubblePopSound();
+      renderBubbleWrapSheet();
+    });
+
+    // 4-4-6-2 慢呼吸安抚球
+    let breathingActive = false;
+    let breathTimerId = null;
+    const BREATH_STEPS = [
+      { label: "吸气 4s", scale: "scale(1.42)", ms: 4000 },
+      { label: "屏住 4s", scale: "scale(1.42)", ms: 4000 },
+      { label: "慢吐 6s", scale: "scale(0.88)", ms: 6000 },
+      { label: "停顿 2s", scale: "scale(0.88)", ms: 2000 }
+    ];
+    let breathStepIdx = 0;
+
+    function runBreathStep() {
+      if (!breathingActive) return;
+      const orb = document.getElementById("breathOrb");
+      const text = document.getElementById("breathPhaseText");
+      const step = BREATH_STEPS[breathStepIdx];
+      if (orb) orb.style.transform = step.scale;
+      if (text) text.textContent = step.label;
+      breathStepIdx = (breathStepIdx + 1) % BREATH_STEPS.length;
+      breathTimerId = setTimeout(runBreathStep, step.ms);
+    }
+
+    document.getElementById("toggleBreathBtn")?.addEventListener("click", (e) => {
+      const btn = e.target;
+      const orb = document.getElementById("breathOrb");
+      const text = document.getElementById("breathPhaseText");
+      if (breathingActive) {
+        breathingActive = false;
+        clearTimeout(breathTimerId);
+        if (orb) orb.style.transform = "scale(1)";
+        if (text) text.textContent = "已暂停";
+        btn.textContent = "🌊 开始跟着呼吸引导";
+      } else {
+        breathingActive = true;
+        breathStepIdx = 0;
+        btn.textContent = "⏸ 暂停呼吸泡泡";
+        runBreathStep();
+      }
+    });
+
+    // ==================== 5. 四句止损咒语 + 防掐死隐藏卡 ====================
+    const MANTRAS = [
+      {
+        tag: "护身符 #1 · 拒绝同赛道比较",
+        quote: "“每个人背的行李重量与所处赛道完全不同。他们走的是有现成框架和完整导师护航的高速公路；我是在暴风雨里背着多重创伤、自己修路基还要自己挣路费的幸存者。”",
+        sub: "💡 提醒：一导重病缺席一年、临冲刺退休换帅、双减重开题——这些外部地震不是你的错。"
+      },
+      {
+        tag: "护身符 #2 · 原生家庭边界声明",
+        quote: "“我已经做得够多了。他们是成年人，他们的人生与婚姻课题归他们自己；我现在已经不在那个让我背锅的家里，我在苏格兰属于自己的安全屋里。”",
+        sub: "💡 提醒：不想打电话、看到消息发沉是神经系统自我保护，不欠任何人即时回应。"
+      },
+      {
+        tag: "护身符 #3 · 卸下“懒惰”旧眼镜",
+        quote: "“那是别人原生家庭的旧眼镜，不是真实的我。我的付出与痛都是客观存在的，不需要任何人的批准或盖章才算数。眼下我不需要急着做任何人生大决定，只需先保住睡眠、健康与博士学位。”",
+        sub: "💡 提醒：花十几个小时搭网站模型说明你的行动力旺盛得很，只是需要温柔切换。"
+      },
+      {
+        tag: "护身符 #4 · 死线前免死金牌",
+        quote: "“这是神经系统的创伤应激与电量耗尽，不是我蠢。核心概念框架（Dewey + van Lier + Rokita）与核心英文草稿已经稳稳躺在那里——今天不准再逼自己，只管往前挪半格。”",
+        sub: "💡 提醒：315 条历史打卡证明你靠波浪式推进照样能啃下最硬的骨头。"
+      },
+      {
+        tag: "护身符 #5 · 彩蛋 SSR（给一周后的你）",
+        quote: "“哈哈！你又熬过一轮约 7 天的情绪短波啦！上周那个觉得自己快废掉的女孩其实一直在暗中蓄力，今天只管轻松收割一小段。”",
+        sub: "🎉 恭喜解锁情绪回暖信号！"
+      }
+    ];
+
+    let mantraIdx = 0;
+    const gachaBtn = document.getElementById("gachaBtn");
+    const gachaCard = document.getElementById("gachaCard");
+    gachaBtn.addEventListener("click", () => {
+      mantraIdx = (mantraIdx + 1) % MANTRAS.length;
+      const m = MANTRAS[mantraIdx];
+      gachaCard.classList.remove("gacha-shake");
+      void gachaCard.offsetWidth;
+      gachaCard.classList.add("gacha-shake");
+      document.getElementById("gachaTag").textContent = m.tag;
+      document.getElementById("gachaQuote").textContent = m.quote;
+      document.getElementById("gachaSub").textContent = m.sub;
+    });
+
+    // ==================== 6. 弹窗控制 ====================
+    const futureModal = document.getElementById("futureModal");
+    const accountantModal = document.getElementById("accountantModal");
+
+    document.getElementById("futureSelfBtn").addEventListener("click", () => {
+      futureModal.classList.remove("hidden");
+      futureModal.classList.add("flex");
+    });
+    document.getElementById("closeFutureModal").addEventListener("click", () => {
+      futureModal.classList.add("hidden");
+      futureModal.classList.remove("flex");
+    });
+    document.getElementById("forgivePastSelfBtn").addEventListener("click", () => {
+      futureModal.classList.add("hidden");
+      futureModal.classList.remove("flex");
+      launchConfetti();
+    });
+
+    document.getElementById("shutAccountantBtn").addEventListener("click", () => {
+      accountantModal.classList.remove("hidden");
+      accountantModal.classList.add("flex");
+    });
+    document.getElementById("closeAccountantModal").addEventListener("click", () => {
+      accountantModal.classList.add("hidden");
+      accountantModal.classList.remove("flex");
+    });
+
+    // ==================== 7. 论文弹药库 & 今日只挪半格清单 & 便利贴 ====================
+    const MILESTONES = [
+      { id: "m1", title: "Dewey + van Lier + Rokita 框架", emoji: "🏛️" },
+      { id: "m2", title: "Literature Review 核心拼图", emoji: "📚" },
+      { id: "m3", title: "Methodology 删减聚焦版", emoji: "🧭" },
+      { id: "m4", title: "Findings 主题主线串联", emoji: "🔍" },
+      { id: "m5", title: "Discussion 理论对话收束", emoji: "💡" },
+      { id: "m6", title: "2027.03 初稿完整合体", emoji: "🎓" }
+    ];
+
+    const MICRO_TASKS = [
+      { id: "t0", label: "写一行都算写（哪怕只敲出一句半截话）" },
+      { id: "t1", label: "从文献弹药库里复制 1 段现成引用贴进草稿" },
+      { id: "t2", label: "只改通一个段落的开头或结尾过渡句" },
+      { id: "t3", label: "用语音输入法把脑子里的中文思路口述成 3 行草稿" },
+      { id: "t4", label: "跑满 1 个 10 分钟微启动，在右边花园种 1 朵小花" }
+    ];
+
+    function getAllMicroTasks() {
+      const hidden = appState.hiddenTasks || {};
+      const deletedCustom = appState.deletedCustomTaskIds || {};
+      const defaultsVisible = MICRO_TASKS.filter(t => !hidden[t.id]);
+      const custom = Array.isArray(appState.customTasks)
+        ? appState.customTasks.filter(t => !hidden[t.id] && !deletedCustom[t.id]).map(t => ({ ...t, isCustom: true }))
+        : [];
+      return [...defaultsVisible, ...custom];
+    }
+
+    function getDefaultPerimeterPosition(index) {
+      const topSlots = 11;
+      const sideSlots = 7;
+      const cycle = topSlots * 2 + sideSlots * 2;
+      const pos = index % cycle;
+
+      if (pos < topSlots) {
+        const step = 88 / topSlots;
+        return { xPct: 4 + pos * step, yPct: 1.5, vertical: false };
+      } else if (pos < topSlots + sideSlots) {
+        const k = pos - topSlots;
+        const step = 84 / sideSlots;
+        return { xPct: 95.5, yPct: 6 + k * step, vertical: true };
+      } else if (pos < topSlots * 2 + sideSlots) {
+        const k = pos - (topSlots + sideSlots);
+        const step = 88 / topSlots;
+        return { xPct: 92 - k * step, yPct: 94.5, vertical: false };
+      } else {
+        const k = pos - (topSlots * 2 + sideSlots);
+        const step = 84 / sideSlots;
+        return { xPct: 1.2, yPct: 90 - k * step, vertical: true };
+      }
+    }
+
+    function renderGardenBricks(newestBrickId = "") {
+      const perimeterEl = document.getElementById("gardenBrickPerimeter");
+      const wrapperEl = document.getElementById("flowerGardenWrapper");
+      if (!perimeterEl || !wrapperEl) return;
+      const bricks = Array.isArray(appState.gardenBricks) ? appState.gardenBricks : [];
+      perimeterEl.innerHTML = "";
+
+      bricks.forEach((br, idx) => {
+        const defPos = getDefaultPerimeterPosition(idx);
+        if (typeof br.xPct !== "number" || typeof br.yPct !== "number") {
+          br.xPct = defPos.xPct;
+          br.yPct = defPos.yPct;
+          br.vertical = defPos.vertical;
+        }
+
+        const chip = document.createElement("div");
+        chip.className = `garden-brick pointer-events-auto ${br.vertical ? "brick-vertical" : ""} ${br.id === newestBrickId ? "brick-pop" : ""}`;
+        chip.style.left = `${br.xPct}%`;
+        chip.style.top = `${br.yPct}%`;
+        chip.title = `第 ${idx + 1} 块小砖：${br.label}（按住可随意拖拽挪动，双击旋转横竖）`;
+
+        let dragging = false;
+        let moved = false;
+        let startX = 0, startY = 0, origLeftPct = br.xPct, origTopPct = br.yPct;
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          moved = false;
+          const pt = e.touches ? e.touches[0] : e;
+          startX = pt.clientX;
+          startY = pt.clientY;
+          origLeftPct = br.xPct;
+          origTopPct = br.yPct;
+          e.stopPropagation();
+        };
+
+        const onPointerMove = (e) => {
+          if (!dragging) return;
+          const pt = e.touches ? e.touches[0] : e;
+          const dx = pt.clientX - startX;
+          const dy = pt.clientY - startY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+          const rect = wrapperEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nextX = Math.max(0, Math.min(95, origLeftPct + (dx / rect.width) * 100));
+          const nextY = Math.max(0, Math.min(94, origTopPct + (dy / rect.height) * 100));
+          br.xPct = Number(nextX.toFixed(2));
+          br.yPct = Number(nextY.toFixed(2));
+          chip.style.left = `${br.xPct}%`;
+          chip.style.top = `${br.yPct}%`;
+          if (e.cancelable) e.preventDefault();
+        };
+
+        const onPointerUp = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (moved) {
+            saveStateAndAutoSync(false);
+          } else {
+            document.getElementById("flowerDetailText").textContent =
+              `🧱 第 ${idx + 1} 块小砖：来自「${br.label}」（${br.time || "累计战绩"} · 按住可随意拖动，双击可切换横竖）`;
+          }
+        };
+
+        chip.addEventListener("mousedown", onPointerDown);
+        window.addEventListener("mousemove", onPointerMove);
+        window.addEventListener("mouseup", onPointerUp);
+
+        chip.addEventListener("touchstart", onPointerDown, { passive: true });
+        window.addEventListener("touchmove", onPointerMove, { passive: false });
+        window.addEventListener("touchend", onPointerUp);
+
+        chip.addEventListener("dblclick", (e) => {
+          e.stopPropagation();
+          br.vertical = !br.vertical;
+          chip.classList.toggle("brick-vertical", br.vertical);
+          saveStateAndAutoSync(false);
+        });
+
+        perimeterEl.appendChild(chip);
+      });
+    }
+
+    function addBrickForTask(taskObj) {
+      appState.gardenBricks = Array.isArray(appState.gardenBricks) ? appState.gardenBricks : [];
+      const now = new Date();
+      const todayKey = getLocalTodayKey(now);
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const defPos = getDefaultPerimeterPosition(appState.gardenBricks.length);
+      const newBrick = {
+        id: makeUniqueId("brick"),
+        taskId: taskObj.id,
+        label: taskObj.label,
+        time: timeStr,
+        xPct: defPos.xPct,
+        yPct: defPos.yPct,
+        vertical: defPos.vertical,
+        createdAt: Date.now()
+      };
+      // 1. 花圃围栏砖块永久累计，只增不减
+      appState.gardenBricks.push(newBrick);
+
+      // 2. 便利贴区今日砖数按日历日期自动跨日归零重新累计
+      if (appState.dailyBrickDate !== todayKey) {
+        appState.dailyBrickDate = todayKey;
+        appState.dailyBrickCount = 0;
+        appState.antiAttackLogs = [];
+      }
+      appState.dailyBrickCount = (Number(appState.dailyBrickCount) || 0) + 1;
+
+      appState.antiAttackLogs = Array.isArray(appState.antiAttackLogs) ? appState.antiAttackLogs : [];
+      appState.antiAttackLogs.push({
+        id: newBrick.id,
+        label: taskObj.label,
+        time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
+        createdAt: newBrick.createdAt
+      });
+
+      renderGardenBricks(newBrick.id);
+      renderAntiSelfAttackPanel();
+      document.getElementById("flowerDetailText").textContent =
+        `🧱 叮！划掉「${taskObj.label}」变成了一块小砖头，永久砌在花圃围栏上（今日第 ${appState.dailyBrickCount} 砖 · 花圃总计 ${appState.gardenBricks.length} 砖）！`;
+    }
+
+    function renderAntiSelfAttackPanel() {
+      const badgeEl = document.getElementById("dailyBrickCountBadge");
+      const totalBadgeEl = document.getElementById("totalGardenBrickBadge");
+      const listEl = document.getElementById("antiSelfAttackBrickList");
+      const todayKey = getLocalTodayKey();
+
+      if (appState.dailyBrickDate !== todayKey) {
+        appState.dailyBrickDate = todayKey;
+        appState.dailyBrickCount = 0;
+        appState.antiAttackLogs = [];
+      }
+
+      const todayCount = Number(appState.dailyBrickCount) || 0;
+      const totalGardenBricks = Array.isArray(appState.gardenBricks) ? appState.gardenBricks.length : 0;
+
+      if (badgeEl) {
+        badgeEl.textContent = `今日已砌 ${todayCount} 块砖 🧱`;
+      }
+      if (totalBadgeEl) {
+        totalBadgeEl.textContent = `花圃总砖 ${totalGardenBricks} 块`;
+      }
+      if (!listEl) return;
+
+      const logs = Array.isArray(appState.antiAttackLogs) ? appState.antiAttackLogs : [];
+      if (logs.length === 0) {
+        listEl.innerHTML = `<div class="text-[11px] text-[var(--ink-muted)]">✨ 战绩栏已清空（今日砖数 ${todayCount} 块与花圃 ${totalGardenBricks} 块砖稳稳保留）！继续划掉微菜单会从新的一条记起～</div>`;
+        return;
+      }
+
+      listEl.innerHTML = logs.map((item, idx) => {
+        const safeLabel = String(item.label || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `
+          <div class="flex items-center justify-between gap-2 bg-[#FFFDF7] border border-[var(--border-main)]/25 rounded-xl px-2.5 py-1">
+            <span class="truncate">🧱 <strong>#${idx + 1}</strong> ${safeLabel}</span>
+            <span class="text-[10px] text-[var(--ink-muted)] shrink-0">${item.time || ""}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMilestones() {
+      const grid = document.getElementById("milestoneGrid");
+      grid.innerHTML = "";
+      let count = 0;
+      MILESTONES.forEach(item => {
+        const done = !!appState.milestones[item.id];
+        if (done) count++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `kawaii-btn p-2.5 text-left text-xs flex items-center gap-2 ${done ? "bg-gradient-to-r from-[#FFE3F0] to-[#DCF5EC]" : "bg-white/95"}`;
+        btn.innerHTML = `
+          <span class="text-lg">${done ? "🌟" : item.emoji}</span>
+          <span class="font-bold leading-snug ${done ? "text-[#244740]" : "text-[#5B7A73]"}">${item.title}</span>
+        `;
+        btn.addEventListener("click", () => {
+          appState.milestones[item.id] = !appState.milestones[item.id];
+          saveStateAndAutoSync(false);
+          renderMilestones();
+          if (appState.milestones[item.id]) launchConfetti();
+        });
+        grid.appendChild(btn);
+      });
+      document.getElementById("milestoneCount").textContent = `已点亮 ${count} / ${MILESTONES.length}`;
+    }
+
+    function renderMicroTasks() {
+      const list = document.getElementById("microTaskList");
+      list.innerHTML = "";
+      const allTasks = getAllMicroTasks();
+      if (allTasks.length === 0) {
+        list.innerHTML = `
+          <div class="p-3 rounded-xl bg-[#F7FCF9] border border-dashed border-[#2D5A50]/40 text-xs text-[var(--ink-muted)] text-center">
+            🧱 列表里的微动作全都变成小砖块围在花圃旁边啦！在下方点常用胶囊或添加新微动作～
+          </div>
+        `;
+        return;
+      }
+      allTasks.forEach(t => {
+        const checked = !!appState.tasks[t.id];
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 p-2 rounded-xl border transition-all duration-300 bg-[#F7FCF9] border-[#2D5A50]/30 hover:border-[#2D5A50]";
+        row.innerHTML = `
+          <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+            <input type="checkbox" ${checked ? "checked" : ""} class="w-4 h-4 accent-[#2D5A50] rounded cursor-pointer shrink-0" />
+            <span class="text-[#244740] break-words">${t.label}</span>
+          </label>
+          ${t.isCustom ? `<button type="button" class="del-custom-task text-[11px] text-[var(--ink-muted)] hover:text-[#D9534F] px-1.5 shrink-0" title="删除这条自定义微动作">✕</button>` : ""}
+        `;
+        row.querySelector("input").addEventListener("change", (e) => {
+          if (e.target.checked) {
+            appState.tasks[t.id] = true;
+            appState.hiddenTasks = appState.hiddenTasks || {};
+            appState.hiddenTasks[t.id] = true;
+            if (t.isCustom) {
+              appState.deletedCustomTaskIds = appState.deletedCustomTaskIds || {};
+              appState.deletedCustomTaskIds[t.id] = true;
+              appState.customTasks = (appState.customTasks || []).filter(item => item.id !== t.id);
+            }
+            appState.stampHistory.push(makeUniqueId("stamp"));
+            appState.stampCount = Math.max((appState.stampCount || 0) + 1, appState.stampHistory.length);
+            updateStampCounter();
+            addBrickForTask(t);
+            playGentleChime();
+            launchConfetti();
+            row.style.opacity = "0";
+            row.style.transform = "translateX(14px)";
+            saveStateAndAutoSync(false);
+            setTimeout(() => renderMicroTasks(), 240);
+          }
+        });
+        const delBtn = row.querySelector(".del-custom-task");
+        if (delBtn) {
+          delBtn.addEventListener("click", () => {
+            appState.deletedCustomTaskIds = appState.deletedCustomTaskIds || {};
+            appState.deletedCustomTaskIds[t.id] = true;
+            appState.customTasks = (appState.customTasks || []).filter(item => item.id !== t.id);
+            delete appState.tasks[t.id];
+            saveStateAndAutoSync(false);
+            renderMicroTasks();
+          });
+        }
+        list.appendChild(row);
+      });
+    }
+
+    function handleAddCustomMicroTask() {
+      const inp = document.getElementById("customMicroTaskInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      appState.customTasks = Array.isArray(appState.customTasks) ? appState.customTasks : [];
+      appState.customTasks.push({
+        id: makeUniqueId("custom_t"),
+        label: val
+      });
+      inp.value = "";
+      saveStateAndAutoSync(false);
+      renderMicroTasks();
+    }
+
+    document.getElementById("addMicroTaskBtn")?.addEventListener("click", handleAddCustomMicroTask);
+    document.getElementById("customMicroTaskInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddCustomMicroTask();
+      }
+    });
+
+    const DEFAULT_CAPSULES = [
+      { id: "cap_def_0", label: "写一行都算写" },
+      { id: "cap_def_1", label: "贴 1 段现成引用" },
+      { id: "cap_def_2", label: "顺通 1 句过渡" },
+      { id: "cap_def_3", label: "语音口述 3 行" },
+      { id: "cap_def_4", label: "种 1 朵 10 分钟小花" }
+    ];
+
+    function renderQuickCapsules() {
+      const bar = document.getElementById("quickCapsuleBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      const hiddenCap = appState.hiddenCapsules || {};
+      const deletedLabels = appState.deletedCustomCapsuleLabels || {};
+      const defaults = DEFAULT_CAPSULES.filter(c => !hiddenCap[c.id]);
+      const seenLabels = new Set(defaults.map(c => c.label));
+      const customs = (appState.customCapsules || [])
+        .filter(c => c && c.label && !hiddenCap[c.id] && !deletedLabels[c.label] && !seenLabels.has(c.label))
+        .map(c => {
+          seenLabels.add(c.label);
+          return { ...c, isCustom: true };
+        });
+      const allCaps = [...defaults, ...customs];
+
+      if (allCaps.length === 0) {
+        bar.innerHTML = `<span class="text-[11px] text-[var(--ink-muted)]">胶囊空啦，可以在上方输入框填好点「💊 存为常用胶囊」自己添加哦～</span>`;
+        return;
+      }
+
+      allCaps.forEach(cap => {
+        const wrap = document.createElement("span");
+        wrap.className = "inline-flex items-center rounded-full border border-[var(--border-main)] bg-white shadow-[1.5px_1.5px_0px_var(--shadow-main)] overflow-hidden text-[11px]";
+
+        const spawnBtn = document.createElement("button");
+        spawnBtn.type = "button";
+        spawnBtn.className = "px-2.5 py-0.5 font-bold text-[var(--ink-main)] hover:bg-[#FFF3D1] transition cursor-pointer";
+        spawnBtn.title = "点一下添加进今日微清单";
+        spawnBtn.textContent = `+ ${cap.label}`;
+        spawnBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          appState.customTasks = Array.isArray(appState.customTasks) ? appState.customTasks : [];
+          const activeLabels = new Set(getAllMicroTasks().map(t => t.label));
+          if (!activeLabels.has(cap.label)) {
+            appState.customTasks.push({
+              id: makeUniqueId("custom_t"),
+              label: cap.label
+            });
+          }
+          playGentleChime();
+          saveStateAndAutoSync(false);
+          renderMicroTasks();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "px-1.5 py-0.5 text-[10px] text-[var(--ink-muted)] hover:text-[#D9534F] hover:bg-[#FFE5EC] transition cursor-pointer";
+        delBtn.title = "删掉此胶囊";
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (cap.isCustom) {
+            appState.deletedCustomCapsuleLabels = appState.deletedCustomCapsuleLabels || {};
+            appState.deletedCustomCapsuleLabels[cap.label] = true;
+            appState.customCapsules = (appState.customCapsules || []).filter(item => item.id !== cap.id && item.label !== cap.label);
+          } else {
+            appState.hiddenCapsules = appState.hiddenCapsules || {};
+            appState.hiddenCapsules[cap.id] = true;
+          }
+          saveStateAndAutoSync(false);
+          renderQuickCapsules();
+        });
+
+        wrap.appendChild(spawnBtn);
+        wrap.appendChild(delBtn);
+        bar.appendChild(wrap);
+      });
+    }
+
+    document.getElementById("addQuickCapsuleBtn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("customMicroTaskInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) {
+        inp.focus();
+        return;
+      }
+      if (appState.deletedCustomCapsuleLabels) {
+        delete appState.deletedCustomCapsuleLabels[val];
+      }
+      const matchingDef = DEFAULT_CAPSULES.find(d => d.label === val);
+      if (matchingDef) {
+        appState.hiddenCapsules = appState.hiddenCapsules || {};
+        delete appState.hiddenCapsules[matchingDef.id];
+      } else {
+        appState.customCapsules = Array.isArray(appState.customCapsules) ? appState.customCapsules : [];
+        if (!appState.customCapsules.some(c => c.label === val)) {
+          appState.customCapsules.push({
+            id: makeUniqueId("cap"),
+            label: val
+          });
+        }
+      }
+      inp.value = "";
+      playGentleChime();
+      saveStateAndAutoSync(false);
+      renderQuickCapsules();
+    });
+
+    const scratchpadInput = document.getElementById("scratchpadInput");
+    const saveStatus = document.getElementById("saveStatus");
+    const stampTotalCount = document.getElementById("stampTotalCount");
+    const stampOverlay = document.getElementById("stampOverlay");
+
+    function updateStampCounter() {
+      stampTotalCount.textContent = appState.stampCount || 0;
+    }
+
+    scratchpadInput.value = appState.note || "";
+    updateStampCounter();
+
+    scratchpadInput.addEventListener("input", () => {
+      isTypingNote = true;
+      clearTimeout(typingIdleTimer);
+      appState.note = scratchpadInput.value;
+      appState.noteUpdatedAt = Date.now();
+      saveStateAndAutoSync(false);
+      saveStatus.textContent = boundFileHandle
+        ? "✨ 正在记录并同步到 OneDrive 存档文件..."
+        : "✨ 已自动存进本地手账（绑定文件后可自动同步）";
+      typingIdleTimer = setTimeout(() => {
+        isTypingNote = false;
+      }, 2500);
+    });
+
+    document.getElementById("clearNoteBtn").addEventListener("click", () => {
+      scratchpadInput.value = "";
+      appState.note = "";
+      appState.noteUpdatedAt = Date.now();
+      saveStateAndAutoSync(true);
+      saveStatus.textContent = "🧹 便利贴已清空";
+    });
+
+    document.getElementById("claimStampBtn").addEventListener("click", () => {
+      appState.stampHistory.push(makeUniqueId("stamp"));
+      appState.stampCount = Math.max((appState.stampCount || 0) + 1, appState.stampHistory.length);
+      appState.logsClearedAt = Date.now();
+      appState.antiAttackLogs = [];
+      saveStateAndAutoSync(true);
+      updateStampCounter();
+      renderAntiSelfAttackPanel();
+      stampOverlay.classList.remove("hidden", "stamp-anim");
+      void stampOverlay.offsetWidth;
+      stampOverlay.classList.add("stamp-anim");
+      launchConfetti();
+    });
+
+    // ==================== 7B. 碎念水杯（存记录）与 蓄水缸（纯泄洪 · 满水自动下雨） ====================
+    function renderWaterCupAndTank() {
+      const countBadge = document.getElementById("cupNoteCountBadge");
+      const fillEl = document.getElementById("tankWaterFill");
+      const levelText = document.getElementById("tankWaterLevelText");
+      const entries = Array.isArray(appState.noteEntries) ? appState.noteEntries : [];
+      const lvl = Math.min(100, Math.max(0, Number(appState.waterLevel ?? 0)));
+
+      if (countBadge) countBadge.textContent = `${entries.length} 条`;
+      if (fillEl) fillEl.style.height = `${lvl}%`;
+      if (levelText) levelText.textContent = `水位 ${lvl}%`;
+    }
+
+    function resetScratchpadReadyForNext() {
+      clearTimeout(typingIdleTimer);
+      isTypingNote = false;
+      scratchpadInput.value = "";
+      scratchpadInput.readOnly = false;
+      scratchpadInput.disabled = false;
+      appState.note = "";
+      appState.noteUpdatedAt = Date.now();
+      scratchpadInput.focus();
+    }
+
+    function saveCurrentNoteToCupOnly() {
+      const rawText = (scratchpadInput.value || "").trim();
+      if (!rawText) {
+        saveStatus.textContent = "🥛 先在框里写两句碎念，再点「收进水杯」哦～";
+        scratchpadInput.focus();
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      appState.noteEntries = Array.isArray(appState.noteEntries) ? appState.noteEntries : [];
+      appState.noteEntries.unshift({
+        id: makeUniqueId("cupnote"),
+        text: rawText,
+        time: timeStr,
+        createdAt: Date.now()
+      });
+
+      resetScratchpadReadyForNext();
+      playGentleChime();
+      saveStateAndAutoSync(true);
+      renderWaterCupAndTank();
+      saveStatus.textContent = `🥛 已存进碎念水杯（共 ${appState.noteEntries.length} 条）！框已清空，继续碎念下一条吧～`;
+    }
+
+    function addWaterToTank(amount = 20, sourceReason = "倒进水缸") {
+      const nextLvl = Math.min(100, Math.max(0, Number(appState.waterLevel ?? 0)) + amount);
+      appState.waterLevel = nextLvl;
+      appState.waterUpdatedAt = Date.now();
+
+      const cupIcon = document.getElementById("waterCupIcon");
+      const streamEl = document.getElementById("pouringWaterStream");
+      if (cupIcon) {
+        cupIcon.classList.remove("cup-pouring");
+        void cupIcon.offsetWidth;
+        cupIcon.classList.add("cup-pouring");
+      }
+      if (streamEl) {
+        streamEl.classList.remove("hidden", "water-stream-active");
+        void streamEl.offsetWidth;
+        streamEl.classList.add("water-stream-active");
+        setTimeout(() => streamEl.classList.add("hidden"), 1100);
+      }
+
+      renderWaterCupAndTank();
+
+      if (nextLvl >= 100) {
+        saveStatus.textContent = `🌊 蓄水缸满水 100% 啦！自动给小花种植园下一场大雨 🌧️`;
+        setTimeout(() => {
+          triggerRainOnFlowerGarden(true);
+        }, 450);
+      } else {
+        saveStatus.textContent = `🪣 ${sourceReason}！水缸当前水位 ${nextLvl}%（满 100% 自动给花圃下雨～）`;
+        playGentleChime();
+        saveStateAndAutoSync(true);
+      }
+    }
+
+    function dumpCurrentNoteToTankDirectly() {
+      const rawText = (scratchpadInput.value || "").trim();
+      if (rawText) {
+        resetScratchpadReadyForNext();
+        addWaterToTank(20, "碎念已直接泄洪化作清水（未留文字负担）");
+      } else {
+        addWaterToTank(20, "直接往水缸里添了一瓢清水");
+      }
+    }
+
+    function triggerRainOnFlowerGarden(isAutoFullRain = false) {
+      const currentLvl = Math.max(0, Number(appState.waterLevel ?? 0));
+      if (!isAutoFullRain && currentLvl <= 0) {
+        saveStatus.textContent = "🪣 蓄水缸已经空啦（水位 0%），先往里面倒点水再下雨吧～";
+        return;
+      }
+
+      const overlay = document.getElementById("gardenRainOverlay");
+      if (overlay) {
+        for (let i = 0; i < 32; i++) {
+          setTimeout(() => {
+            const drop = document.createElement("span");
+            drop.className = "raindrop-item";
+            drop.style.left = `${4 + Math.random() * 92}%`;
+            drop.style.animationDuration = `${0.75 + Math.random() * 0.35}s`;
+            overlay.appendChild(drop);
+            setTimeout(() => drop.remove(), 1200);
+          }, i * 32);
+        }
+      }
+
+      document.querySelectorAll("#flowerGardenGrid .garden-slot.planted span:first-child").forEach((el, idx) => {
+        setTimeout(() => {
+          el.classList.remove("flower-refreshed");
+          void el.offsetWidth;
+          el.classList.add("flower-refreshed");
+        }, idx * 45);
+      });
+
+      // 按下水缸或满水自动下雨后，水缸彻底排空归零（0%）并更新 waterUpdatedAt，同步绝不回弹
+      appState.waterLevel = 0;
+      appState.waterUpdatedAt = Date.now();
+      saveStateAndAutoSync(true);
+      renderWaterCupAndTank();
+      playGentleChime();
+      saveStatus.textContent = "🌧️ 蓄水缸已全部倾倒给小花下雨，水缸已清空回 0% 啦～";
+      document.getElementById("flowerDetailText").textContent = isAutoFullRain
+        ? `🌧️ 蓄水缸攒满 100% 自动降雨啦！所有小花喝饱水元气满满（水缸已自动排空回 0%）～`
+        : `🌧️ 蓄水缸已全部倒进花圃下了一场温柔细雨！水缸已清空回 0% 啦～`;
+    }
+
+    function openCupNotesModal() {
+      const modal = document.getElementById("cupNotesModal");
+      const listBox = document.getElementById("cupNotesListContainer");
+      if (!modal || !listBox) return;
+
+      const entries = Array.isArray(appState.noteEntries) ? appState.noteEntries : [];
+      if (entries.length === 0) {
+        listBox.innerHTML = `
+          <div class="bg-white/90 border border-[var(--border-main)] rounded-2xl p-4 text-center text-xs text-[var(--ink-muted)]">
+            🥛 水杯里还没有存进便利贴哦～写完碎念点「🥛 收进水杯（存记录）」就会收在这里！
+          </div>
+        `;
+      } else {
+        listBox.innerHTML = entries.map((item, idx) => {
+          const preview = item.text.length > 32 ? item.text.slice(0, 32) + "..." : item.text;
+          const safeFull = item.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br/>");
+          const safePrev = preview.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          return `
+            <details class="bg-white border-2 border-[var(--border-main)] rounded-2xl p-3 group" ${idx === 0 ? "open" : ""}>
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-bold text-[var(--ink-main)]">
+                <span class="truncate">💧 #${entries.length - idx} · ${safePrev}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-cup-pour-id="${item.id}" class="cup-item-to-tank-btn kawaii-btn bg-[#E0F2FE] px-2 py-0.5 text-[10px] font-bold text-[#0369A1]" title="倒入水缸并从水杯中删除此条">
+                    💧 倒入水缸（删掉）
+                  </button>
+                  <span class="text-[10px] text-[var(--ink-muted)]">${item.time || ""} ▾</span>
+                </div>
+              </summary>
+              <div class="mt-2 pt-2 border-t border-dashed border-[var(--border-main)]/30 text-xs sm:text-sm text-[var(--ink-main)] leading-relaxed flex flex-col gap-2">
+                <div>${safeFull}</div>
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        listBox.querySelectorAll(".cup-item-to-tank-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const targetId = btn.dataset.cupPourId;
+            appState.deletedEntryIds = appState.deletedEntryIds || {};
+            appState.deletedEntryIds[targetId] = true;
+            appState.noteEntries = (appState.noteEntries || []).filter(entry => entry.id !== targetId);
+            saveStateAndAutoSync(true);
+            renderWaterCupAndTank();
+            openCupNotesModal();
+            addWaterToTank(20, "已将该条碎念倒入水缸并从水杯清空");
+          });
+        });
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("saveToCupOnlyBtn")?.addEventListener("click", saveCurrentNoteToCupOnly);
+    document.getElementById("dumpToTankOnlyBtn")?.addEventListener("click", dumpCurrentNoteToTankDirectly);
+    document.getElementById("waterTankBtn")?.addEventListener("click", () => triggerRainOnFlowerGarden(false));
+    document.getElementById("waterCupBtn")?.addEventListener("click", openCupNotesModal);
+    document.getElementById("closeCupNotesModal")?.addEventListener("click", () => {
+      const m = document.getElementById("cupNotesModal");
+      m?.classList.add("hidden");
+      m?.classList.remove("flex");
+    });
+
+    function refreshAllUI() {
+      applyTheme(appState.theme || "bear", false);
+      selectChannel(appState.activeChannel || 0, false);
+      renderGarden();
+      renderGardenBricks();
+      renderAntiSelfAttackPanel();
+      renderMilestones();
+      renderMicroTasks();
+      renderQuickCapsules();
+      const pad = document.getElementById("scratchpadInput");
+      if (pad && !isTypingNote && document.activeElement !== pad && pad.value !== appState.note) {
+        pad.value = appState.note;
+      }
+      updateStampCounter();
+      renderWaterCupAndTank();
+    }
+
+    // ==================== 8. 手绘感双线走势图（Canvas 响应式绘制） ====================
+    const tabHistory = document.getElementById("tabHistory");
+    const tabForecast = document.getElementById("tabForecast");
+    const panelHistory = document.getElementById("panelHistory");
+    const panelForecast = document.getElementById("panelForecast");
+
+    tabHistory.addEventListener("click", () => {
+      tabHistory.classList.add("tab-active");
+      tabHistory.classList.remove("text-[var(--ink-main)]");
+      tabForecast.classList.remove("tab-active");
+      tabForecast.classList.add("text-[var(--ink-main)]");
+      panelHistory.classList.remove("hidden");
+      panelForecast.classList.add("hidden");
+      drawHistoryChart();
+    });
+
+    tabForecast.addEventListener("click", () => {
+      tabForecast.classList.add("tab-active");
+      tabForecast.classList.remove("text-[var(--ink-main)]");
+      tabHistory.classList.remove("tab-active");
+      tabHistory.classList.add("text-[var(--ink-main)]");
+      panelForecast.classList.remove("hidden");
+      panelHistory.classList.add("hidden");
+      drawForecastChart();
+    });
+
+    function setupCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawHistoryChart() {
+      const canvas = document.getElementById("historyChartCanvas");
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 50, r: 22, t: 38, b: 32 };
+      const cw = w - pad.l - pad.r;
+      const ch = h - pad.t - pad.b;
+      const midY = pad.t + ch * 0.56;
+
+      const medX = pad.l + cw * 0.80;
+      const breakoutX = pad.l + cw * 0.86;
+      const themeMeta = THEMES[appState.theme || "bear"];
+      ctx.fillStyle = themeMeta.chart.box;
+      ctx.fillRect(breakoutX, pad.t, cw * 0.14, ch);
+
+      ctx.strokeStyle = "#7C4DFF";
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(medX, pad.t + 18);
+      ctx.lineTo(medX, h - pad.b);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#B8A99A";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, midY);
+      ctx.lineTo(w - pad.r, midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#5C4033";
+      ctx.font = "bold 11px 'Noto Sans SC', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("0 平衡线", 4, midY + 4);
+
+      ctx.fillText("2025.03 (无药硬扛期)", pad.l, h - 10);
+      ctx.textAlign = "center";
+      ctx.fillText("2026.05", pad.l + cw * 0.65, h - 10);
+      ctx.fillStyle = "#7C4DFF";
+      ctx.fillText("26.08服药", medX - 8, h - 10);
+      ctx.fillStyle = "#1D6FA5";
+      ctx.fillText("09.08起效稳住工位 ↑", breakoutX + cw * 0.04, pad.t + 14);
+      ctx.fillStyle = "#5C4033";
+      ctx.textAlign = "right";
+      ctx.fillText("2026.12", w - pad.r, h - 10);
+      ctx.textAlign = "left";
+
+      const cycleDays = [36, 20, 35, 35, 28, 34, 34, 32, 32, 40, 33, 34, 39, 31, 32, 40, 29, 30, 29];
+      const workOutput = [-0.72, -0.45, -0.68, -0.35, -0.55, -0.82, -0.38, -0.32, -0.36, -0.44, -0.28, -0.25, -0.42, -0.05, -0.46, -0.52, 0.58, 0.54, 0.68];
+
+      const n = 180;
+      ctx.strokeStyle = themeMeta.chart.c1;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const x = pad.l + t * cw;
+        const idx = Math.min(cycleDays.length - 1, Math.floor(t * cycleDays.length));
+        const cLen = cycleDays[idx];
+        const amp = cLen >= 38 ? 0.68 : (cLen <= 25 ? 0.64 : 0.54);
+        const phase = (t * cycleDays.length) * Math.PI * 2;
+        const yVal = Math.cos(phase) * amp - 0.12;
+        const y = midY - yVal * (ch * 0.44);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = themeMeta.chart.c2;
+      ctx.lineWidth = 2.9;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const x = pad.l + t * cw;
+        const scaled = t * (workOutput.length - 1);
+        const i0 = Math.floor(scaled);
+        const i1 = Math.min(workOutput.length - 1, i0 + 1);
+        const frac = scaled - i0;
+        const smoothFrac = frac * frac * (3 - 2 * frac);
+        const baseWork = workOutput[i0] * (1 - smoothFrac) + workOutput[i1] * smoothFrac;
+        const microRipple = t >= 0.85 ? Math.sin(t * 95) * 0.06 : Math.sin(t * 45) * 0.08;
+        const yVal = baseWork + microRipple;
+        const y = midY - yVal * (ch * 0.44);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = themeMeta.chart.c1;
+      ctx.fillRect(pad.l, 10, 14, 4);
+      ctx.fillStyle = "#4A3525";
+      ctx.fillText("真实生理周期潮汐（20–40天波动）", pad.l + 18, 15);
+
+      const secondLegendX = w < 540 ? pad.l : pad.l + 215;
+      const secondLegendY = w < 540 ? 28 : 15;
+      ctx.fillStyle = themeMeta.chart.c2;
+      ctx.fillRect(secondLegendX, secondLegendY - 5, 14, 4);
+      ctx.fillStyle = "#4A3525";
+      ctx.fillText("时长(25年)→工位锚点(26年·出勤≠时长但不再断联)", secondLegendX + 18, secondLegendY);
+    }
+
+    function drawForecastChart() {
+      const canvas = document.getElementById("forecastChartCanvas");
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const themeMeta = THEMES[appState.theme || "bear"];
+      const pad = { l: 46, r: 24, t: 36, b: 32 };
+      const cw = w - pad.l - pad.r;
+      const ch = h - pad.t - pad.b;
+      const midY = pad.t + ch * 0.56;
+
+      ctx.strokeStyle = "#B8A99A";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, midY);
+      ctx.lineTo(w - pad.r, midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#5C4033";
+      ctx.font = "bold 11px 'Noto Sans SC', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("0 基线", 4, midY + 4);
+      ctx.fillText("12月(低潮着陆)", pad.l, h - 10);
+
+      ctx.textAlign = "center";
+      ctx.fillText("2027.01", pad.l + cw * (1 / 3), h - 10);
+      ctx.fillText("2027.02", pad.l + cw * (2 / 3), h - 10);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#D9534F";
+      ctx.fillText("2027.03 初稿合体!", w - pad.r, h - 10);
+      ctx.textAlign = "left";
+
+      const n = 120;
+      ctx.strokeStyle = themeMeta.chart.c1;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const x = pad.l + t * cw;
+        const landingDip = -0.32 * Math.exp(-t * 10);
+        const yVal = landingDip + Math.sin(t * Math.PI * 2 * 13) * 0.34 - 0.08;
+        const y = midY - yVal * (ch * 0.44);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = themeMeta.chart.c3;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const x = pad.l + t * cw;
+        const weekPhase = (t * 13) % 1;
+        const fridayPulse = (weekPhase > 0.55 && weekPhase < 0.85) ? 0.14 : 0;
+        const yVal = 0.12 + t * 0.62 + fridayPulse + Math.sin(t * Math.PI * 2 * 13 + 0.5) * 0.06;
+        const y = midY - yVal * (ch * 0.44);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = themeMeta.chart.c1;
+      ctx.fillRect(pad.l, 10, 14, 4);
+      ctx.fillStyle = "#4A3525";
+      ctx.fillText("~7天情绪短波（允许潮汐起伏）", pad.l + 18, 15);
+
+      const secondLegendX = w < 520 ? pad.l : pad.l + 184;
+      const secondLegendY = w < 520 ? 28 : 15;
+      ctx.fillStyle = themeMeta.chart.c3;
+      ctx.fillRect(secondLegendX, secondLegendY - 5, 14, 4);
+      ctx.fillStyle = "#4A3525";
+      ctx.fillText("夜间/周五小步爬升（稳向3月初稿）", secondLegendX + 18, secondLegendY);
+    }
+
+    // ==================== 9. 撒花彩带特效（单循环锁防定格残留） ====================
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let particles = [];
+    let confettiAnimating = false;
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const themeMeta = THEMES[appState.theme || "bear"];
+      const colors = themeMeta.confetti;
+      for (let i = 0; i < 55; i++) {
+        particles.push({
+          x: window.innerWidth * (0.28 + Math.random() * 0.44),
+          y: window.innerHeight * 0.42,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 10 - 3,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isStar: i % 3 === 0,
+          life: 72
+        });
+      }
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.36;
+        p.life--;
+        cCtx.globalAlpha = Math.max(0, Math.min(1, p.life / 25));
+        cCtx.fillStyle = p.color;
+        if (p.isStar) {
+          cCtx.beginPath();
+          cCtx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+          cCtx.fill();
+        } else {
+          cCtx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+        }
+      });
+      cCtx.globalAlpha = 1;
+      particles = particles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 30);
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // ==================== 10. 页面初始化与记忆句柄自动检测 ====================
+    window.addEventListener("load", async () => {
+      refreshAllUI();
+      restoreRunningTimerIfAny();
+      drawHistoryChart();
+
+      // 检查是否在本机记住了开机暗号；若记住则自动无感解锁并双向云同步，否则弹出暗号门锁
+      let savedPass = "";
+      try { savedPass = localStorage.getItem(PASSCODE_LOCAL_KEY) || ""; } catch (e) {}
+      if (savedPass) {
+        const inp = document.getElementById("passcodeInput");
+        if (inp) inp.value = savedPass;
+        await unlockWithPasscode(savedPass, true);
+      } else {
+        document.getElementById("passcodeLockOverlay")?.classList.remove("hidden");
+        document.getElementById("passcodeInput")?.focus();
+      }
+
+      const remembered = await loadHandleFromIDB();
+      if (remembered) {
+        boundFileHandle = remembered;
+        const ok = await syncWithBoundFile(false, false);
+        if (!ok) {
+          updateBindBadge("prompt", remembered.name);
+        }
+      } else {
+        updateBindBadge("none");
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      persistToBrowserOnly();
+      persistTimerState();
+    });
+
+    window.addEventListener("resize", () => {
+      if (!panelHistory.classList.contains("hidden")) drawHistoryChart();
+      if (!panelForecast.classList.contains("hidden")) drawForecastChart();
+    });
+  </script>
+</body>
+</html>
